@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uncoupled Array Designer v2.0</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+:root {
+  --bg-app: #F2F2F7; --bg-panel: #FFFFFF; --bg-canvas: #FFFFFF; --bg-field: #FFFFFF; --bg-solved: #EAF3FF;
+  --text: #1C1C1E; --text-sec: #3A3A3C; --text-dim: #8E8E93; --border: #D1D1D6;
+  --accent: #007AFF; --result: #FF3B30; --unity: #E08600; --limit: #8E8E93; --aud: #AF52DE;
+  --grid: #EEEEF2; --axis: #C7C7CC; --cov: #AEAEB2; --spk: #2C2C2E; --spk-line: #000000;
+  --warn-bg: #FFF0F0;
+}
+[data-theme="dark"] {
+  --bg-app: #1C1C1E; --bg-panel: #2C2C2E; --bg-canvas: #232325; --bg-field: #1C1C1E; --bg-solved: #17324F;
+  --text: #F2F2F7; --text-sec: #E5E5EA; --text-dim: #98989D; --border: #48484A;
+  --accent: #0A84FF; --result: #FF453A; --unity: #FF9F0A; --limit: #8E8E93; --aud: #BF5AF2;
+  --grid: #323234; --axis: #636366; --cov: #636366; --spk: #48484A; --spk-line: #FFFFFF;
+  --warn-bg: #4A1010;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { height: 100dvh; }
+body {
+  background: var(--bg-app); color: var(--text);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Helvetica, Arial, sans-serif;
+  display: grid; grid-template-columns: 380px 1fr; overflow: hidden;
+}
+#panel { overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+#stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+.modes { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bg-panel); border-radius: 9px; padding: 3px; gap: 2px; }
+.modes button { border: 0; background: none; color: var(--text-dim); font: inherit; font-weight: 600; font-size: 12px; padding: 7px 0; border-radius: 7px; cursor: pointer; }
+.modes button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.card { background: var(--bg-panel); border-radius: 12px; padding: 14px 16px; }
+.card h2 { margin: 0 0 2px; font-size: 16px; }
+.card .sub { color: var(--text-dim); font-size: 12px; margin-bottom: 10px; }
+.card h3 { margin: 0 0 8px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
+
+.row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 5px 0; }
+.row label { color: var(--text-sec); display: flex; align-items: center; gap: 6px; }
+.info { border: 0; background: none; color: var(--accent); cursor: pointer; font-size: 14px; padding: 0 2px; line-height: 1; }
+.hint { grid-column: 1 / -1; color: var(--text-dim); font-size: 12px; background: var(--bg-field); border-radius: 7px; padding: 7px 9px; white-space: pre-line; }
+.num { display: flex; align-items: center; gap: 4px; }
+.num button { width: 28px; height: 30px; border: 1px solid var(--border); background: var(--bg-field); color: var(--text); border-radius: 7px; font-size: 16px; line-height: 1; cursor: pointer; }
+.num input { width: 78px; height: 30px; text-align: right; font: inherit; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--text); background: var(--bg-field); border: 1px solid var(--border); border-radius: 7px; padding: 0 8px; }
+.num input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.num input.invalid { border-color: var(--result); color: var(--result); }
+.num .unit { width: 26px; color: var(--text-dim); font-size: 12px; }
+.row.solved label { color: var(--accent); font-weight: 600; }
+.row.solved .value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--bg-solved); color: var(--text); border-radius: 8px; padding: 2px 10px; min-width: 110px; text-align: right; }
+.row.solved .value small { font-size: 12px; font-weight: 400; color: var(--text-dim); margin-left: 4px; }
+.row select { width: 176px; height: 30px; font: inherit; font-size: 13px; color: var(--text); background: var(--bg-field); border: 1px solid var(--border); border-radius: 7px; padding: 0 6px; }
+.dd { width: 176px; }
+.dd-btn { width: 100%; height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font: inherit; font-size: 13px; color: var(--text); background: var(--bg-field); border: 1px solid var(--border); border-radius: 7px; padding: 0 8px; cursor: pointer; }
+.dd-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd i { font-style: normal; color: var(--text-dim); font-size: 11px; }
+.dd-menu { position: fixed; z-index: 20; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 9px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+.dd-item { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: left; padding: 6px 9px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.dd-item:hover, .dd-brand:hover > .dd-item, .dd-brand.open > .dd-item { background: var(--bg-solved); }
+.dd-item small { color: var(--text-dim); font-size: 11.5px; }
+.dd-item[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.dd-item[aria-pressed="true"] small { color: #fff; opacity: .85; }
+.dd-sub { display: none; position: absolute; left: 100%; top: -1px; max-height: var(--room, 80vh); overflow-y: auto; grid-template-columns: repeat(2, max-content); align-items: start; gap: 2px 6px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 9px; padding: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+.dd-brand:hover > .dd-sub, .dd-brand.open > .dd-sub, .dd-brand:focus-within > .dd-sub { display: grid; }
+.dd-group h4 { margin: 4px 9px 2px; font-size: 11px; font-weight: 600; color: var(--text-dim); }
+#apphead { display: flex; align-items: center; gap: 8px; padding: 0 2px; }
+#apphead b { font-size: 15px; letter-spacing: .02em; }
+#apphead span { color: var(--text-dim); font-size: 11.5px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#apphead button { border: 1px solid var(--border); background: var(--bg-panel); color: var(--text); font: inherit; font-size: 12px; font-weight: 600; height: 28px; min-width: 32px; padding: 0 9px; border-radius: 7px; cursor: pointer; }
+#help { display: none; }
+body.helping #help { display: block; position: fixed; inset: 0; z-index: 40; overflow: auto; background: var(--bg-app); color: var(--text); padding: 18px 16px 40px; }
+#help .page { max-width: 760px; margin: 0 auto; font-size: 14px; line-height: 1.6; }
+#help .bar { display: flex; align-items: center; gap: 8px; position: sticky; top: -18px; background: var(--bg-app); padding: 10px 0; z-index: 1; }
+#help .bar h1 { flex: 1; font-size: 19px; margin: 0; }
+#help .bar button { font: inherit; font-weight: 600; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text); cursor: pointer; }
+#help h2 { font-size: 15px; margin: 22px 0 6px; }
+#help p { margin: 6px 0; }
+#help ol, #help ul { margin: 6px 0; padding-left: 22px; }
+#help li { margin: 3px 0; }
+#help table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+#help th, #help td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+#help th { color: var(--text-dim); font-weight: 600; font-size: 12px; }
+#help td:first-child { font-weight: 600; white-space: nowrap; }
+#help figure { margin: 10px 0; background: var(--bg-canvas); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+#help figure svg { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; }
+#help .fine { color: var(--text-dim); font-size: 12px; margin-top: 18px; }
+.sep { height: 1px; background: var(--border); margin: 8px 0; }
+
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; background: var(--bg-field); color: var(--text-sec); font: inherit; font-size: 12px; padding: 5px 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.res { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
+.res dt { color: var(--text-sec); }
+.res dt small { display: block; color: var(--text-dim); font-size: 11px; }
+.res dd { margin: 0; text-align: right; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+.res dd.minor { font-weight: 500; font-size: 14px; color: var(--text-sec); }
+.res .u { color: var(--unity); } .res .l { color: var(--limit); }
+.warn { background: var(--warn-bg); border: 1px solid var(--result); color: var(--result); border-radius: 9px; padding: 8px 10px; font-weight: 600; font-size: 13px; }
+.note { color: var(--text-dim); font-size: 12px; }
+.chip { margin-top: 10px; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; border: 1px solid var(--border); color: var(--text-sec); }
+.chip::before { content: "●"; margin-right: 7px; }
+.chip.good::before { color: #34C759; }
+.chip.bad { border-color: var(--unity); }
+.chip.bad::before { color: var(--unity); }
+
+.legend { display: grid; gap: 3px; font-size: 12px; }
+.legend span::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 2px solid currentColor; vertical-align: middle; margin-right: 7px; }
+.legend .dash::before { border-top-style: dashed; }
+
+footer { color: var(--text-dim); font-size: 11.5px; text-align: center; padding: 6px 0 2px; }
+footer .who { display: flex; justify-content: center; align-items: center; gap: 12px; text-align: left; margin-bottom: 8px; }
+footer img { width: 30px; height: 30px; }
+[data-theme="light"] footer img { filter: invert(1); }
+footer details { margin-top: 8px; text-align: left; }
+footer summary { cursor: pointer; text-align: center; }
+
+#toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 12px; background: var(--bg-panel); position: relative; }
+#toolbar { position: relative; }
+#toolbar .xpop { display: none; position: absolute; top: 100%; right: 8px; z-index: 6; flex-direction: column; gap: 2px; padding: 4px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 8px 24px rgba(0,0,0,.28); }
+#toolbar .xpop.open { display: flex; }
+#toolbar .xpop button { border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: left; padding: 7px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+#toolbar .xpop button:hover { background: var(--bg-solved); }
+#toolbar .xpop small { display: block; color: var(--text-dim); font-size: 11px; margin-top: 1px; }
+#toolbar .menu { display: none; }
+#toolbar .pop { display: contents; }
+#toolbar label { display: flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; user-select: none; }
+#toolbar .spacer { flex: 1; }
+.tbtn { border: 1px solid var(--border); background: var(--bg-field); color: var(--text); font: inherit; font-size: 12.5px; padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.tbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+#view { flex: 1; min-height: 0; position: relative; background: var(--bg-canvas); }
+#svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+#svg.ruler { cursor: crosshair; }
+#svg text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+
+@media (max-width: 820px) {
+  body { grid-template-columns: 1fr; grid-template-rows: 46vh 1fr; }
+  #stage { grid-row: 1; }
+  #panel { grid-row: 2; }
+  #toolbar { padding: 5px 8px; gap: 3px 9px; }
+  .dd-menu { left: 12px !important; right: 12px; width: auto !important; top: auto !important; bottom: 12px; max-height: 70vh; overflow-y: auto; }
+  .dd-sub { position: static; max-height: none; border: 0; box-shadow: none; grid-template-columns: 1fr 1fr; padding: 0 0 6px 10px; }
+  .dd-brand:hover > .dd-sub, .dd-brand:focus-within > .dd-sub { display: none; }
+  .dd-brand.open > .dd-sub { display: grid; }
+  .dd-item { padding: 9px 9px; }
+  #toolbar label { font-size: 12px; }
+  #toolbar { flex-wrap: nowrap; gap: 6px; }
+  #toolbar .menu { display: inline-block; }
+  #toolbar .lbl { display: none; }
+  #toolbar .pop { display: none; position: absolute; top: 100%; z-index: 5; flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 14px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  #toolbar .pop.open { display: flex; }
+  #pop-show { left: 8px; }
+  #toolbar .pop label { font-size: 14px; }
+  .tbtn { padding: 4px 8px; font-size: 12px; }
+}
+
+#report { display: none; }
+body.printing #report { display: block; position: fixed; inset: 0; z-index: 50; overflow: auto; background: #fff; color: #111; padding: 20px; }
+#report .bar { display: flex; gap: 8px; justify-content: flex-end; max-width: 900px; margin: 0 auto 12px; }
+#report .bar button { font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid #bbb; background: #f2f2f2; color: #111; cursor: pointer; }
+#report .bar button.go { background: #0A84FF; border-color: #0A84FF; color: #fff; font-weight: 600; }
+#report .page { max-width: 900px; margin: 0 auto; }
+#report h1 { font-size: 20px; margin: 0; }
+#report .meta { color: #666; font-size: 12px; margin-bottom: 10px; }
+#report svg { width: 100%; height: auto; border: 1px solid #ccc; border-radius: 6px; display: block; }
+#report .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin: 12px 0; }
+#report h4 { margin: 0 0 4px; font-size: 11px; letter-spacing: .06em; color: #666; text-transform: uppercase; }
+#report table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#report td { padding: 4px 0; border-bottom: 1px solid #e5e5e5; }
+#report td:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+#report .rnote { font-size: 12.5px; margin-top: 6px; white-space: pre-line; }
+#report .fine { color: #666; font-size: 10.5px; margin-top: 10px; }
+@media print {
+  html, body { height: auto; overflow: visible; background: #fff; display: block; }
+  #panel, #stage, #help, #report .bar { display: none !important; }
+  body.printing #report { position: static; padding: 0; }
+  @page { margin: 12mm; }
+}
+</style>
+</head>
+<body>
+<aside id="panel">
+  <header id="apphead"></header>
+  <div class="modes" id="modes"></div>
+  <section class="card" id="inputs"></section>
+  <section class="card" id="results"></section>
+  <section class="card" id="legend"></section>
+  <footer>
+    <div class="who">
+      <img src="data:image/png;base64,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" alt="">
+      <div>林立弘 Lin Li Hung<br>聲合有限公司 AcoustiX Co., Ltd.<br>info@acoustix.com.tw</div>
+    </div>
+    Uncoupled Array Designer v2.0<br>
+    Based on the works of Bob McCarthy &amp; Daniel Lundberg<br>
+    Co. Design by H.K. Chen ・ © 2026 AcoustiX Co., Ltd.
+    <details id="about"></details>
+  </footer>
+</aside>
+
+<main id="stage">
+  <div id="toolbar"></div>
+  <div id="view"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</main>
+<div id="report"></div>
+<div id="help"></div>
+
+<script id="core">
+/* Pure geometry. Lengths are unit-free, angles in degrees. No DOM in this block (tests load it in Node). */
+const UAD = (() => {
+  const rad = d => d * Math.PI / 180;
+  const deg = r => r * 180 / Math.PI;
+
+  // Distance along the coverage edge to where neighbours cross at -6 dB. At 0 splay this is McCarthy's spacing x FAR / 2.
+  function unity(S, beta, phi) {
+    const a = (phi - beta) / 2;
+    return a <= 0.001 ? Infinity : S / (2 * Math.sin(rad(a)));
+  }
+  // Distance along the coverage edge to the neighbour's axis: three speakers overlap from here on. McCarthy's spacing x FAR at 0 splay.
+  function limit(S, beta, phi) {
+    const a = phi / 2 - beta;
+    return a <= 0.001 ? Infinity : S * Math.cos(rad(beta / 2)) / Math.sin(rad(a));
+  }
+  function spacingFor(D, beta, phi) {
+    return 2 * D * Math.sin(rad((phi - beta) / 2));
+  }
+  function splayFor(D, S, phi) {
+    const v = S / (2 * D);
+    return v >= 1 ? 0 : Math.max(0, phi - 2 * deg(Math.asin(v)));
+  }
+  function radius(S, beta) {
+    return beta < 0.01 ? Infinity : S / (2 * Math.sin(rad(beta / 2)));
+  }
+  // Depths are straight-out distances from the front-most speaker (y = 0 in speakers()) to the point nearest the centre line.
+  // `radial` is how far the point lies beyond the speaker arc; onAxis says whether it sits on the centre line or half a splay step beside it.
+  function straightOut(radial, onAxis, N, S, beta) {
+    const R = radius(S, beta);
+    if (!isFinite(R) || !isFinite(radial)) return radial;
+    const y = onAxis ? R + radial : (R + radial) * Math.cos(rad(beta / 2));
+    return y - R * Math.cos(rad(N % 2 ? 0 : beta / 2));
+  }
+  // Depth of the -6 dB crossover nearest the centre: on the centre line for an even quantity, half a step beside it for an odd one.
+  function unityDepth(S, beta, phi, N = 2) {
+    const U = unity(S, beta, phi);
+    if (!isFinite(U)) return Infinity;
+    const R = radius(S, beta);
+    const sagitta = isFinite(R) ? R * (1 - Math.cos(rad(beta / 2))) : 0;
+    return straightOut(U * Math.cos(rad((phi - beta) / 2)) - sagitta, N % 2 === 0, N, S, beta);
+  }
+  // Depth of the three-way overlap point nearest the centre: on the centre speaker's axis for an odd quantity.
+  function limitDepth(S, beta, phi, N = 3) {
+    const L = limit(S, beta, phi);
+    if (!isFinite(L)) return Infinity;
+    const R = radius(S, beta);
+    if (!isFinite(R)) return L * Math.cos(rad(phi / 2));
+    return straightOut(Math.sqrt(R * R + L * L + 2 * R * L * Math.cos(rad(phi / 2))) - R, N % 2 === 1, N, S, beta);
+  }
+  // Speaker positions and aim. Forward is +y. The front-most speaker (the centre one, or the centre pair) sits on y = 0,
+  // so every depth and the audience distance are measured from where a tape measure would start.
+  function speakers(N, S, beta) {
+    const R = radius(S, beta), out = [];
+    const front = isFinite(R) ? R * Math.cos(rad(N % 2 ? 0 : beta / 2)) : 0;
+    for (let i = 0; i < N; i++) {
+      const k = i - (N - 1) / 2, aim = k * beta;
+      out.push(isFinite(R)
+        ? { x: R * Math.sin(rad(aim)), y: R * Math.cos(rad(aim)) - front, aim }
+        : { x: k * S, y: 0, aim: 0 });
+    }
+    return out;
+  }
+  // Widths are measured on a straight row at depth rowY in front of the array (the first row, or the Unity line).
+  // Max width: where the end speakers' -6 dB edges cross that row.
+  function width6(N, S, beta, phi, rowY) {
+    if (!isFinite(rowY)) return Infinity;
+    const end = speakers(N, S, beta)[N - 1], a = end.aim + phi / 2, dy = rowY - end.y;
+    if (dy <= 0) return 2 * end.x;
+    return a >= 89.9 ? Infinity : 2 * (end.x + dy * Math.tan(rad(a)));
+  }
+  // Level of one speaker along the row, relative to the spot where its own axis meets the row:
+  // a smooth pattern that is -6 dB at phi/2 (dB falls with angle squared), plus the extra distance out to the side.
+  function rowLevel(theta, aim, phi) {
+    return -6 * Math.pow(theta / (phi / 2), 2) + 20 * Math.log10(Math.cos(rad(aim + theta)) / Math.cos(rad(aim)));
+  }
+  // Recommended width: out to where the end speaker alone is 3 dB down on that row.
+  function width3(N, S, beta, phi, rowY) {
+    if (!isFinite(rowY)) return Infinity;
+    const end = speakers(N, S, beta)[N - 1], dy = rowY - end.y;
+    if (dy <= 0 || end.aim >= 89) return 2 * end.x;
+    let lo = 0, hi = 89.999 - end.aim;
+    for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (rowLevel(mid, end.aim, phi) > -3) lo = mid; else hi = mid; }
+    return 2 * (end.x + dy * Math.tan(rad(end.aim + lo)));
+  }
+
+  // Stretches of the line at depth A, inside the covered span, that no speaker's -6 dB cone reaches.
+  function gaps(N, S, beta, phi, A) {
+    const iv = [];
+    for (const s of speakers(N, S, beta)) {
+      const dy = A - s.y, lo = s.aim - phi / 2, hi = s.aim + phi / 2;
+      if (dy <= 0 || hi <= -90 || lo >= 90) continue;
+      iv.push([lo <= -90 ? -Infinity : s.x + dy * Math.tan(rad(lo)), hi >= 90 ? Infinity : s.x + dy * Math.tan(rad(hi))]);
+    }
+    iv.sort((a, b) => a[0] - b[0]);
+    const out = [];
+    let end = iv.length ? iv[0][1] : 0;
+    for (const [a, b] of iv.slice(1)) { if (a > end + 1e-9) out.push([end, a]); end = Math.max(end, b); }
+    return out;
+  }
+
+  const MAX_QTY = 100;   // the Quantity field takes up to 99
+  function qtyFor(W, S, beta, phi, rowY) {
+    for (let N = 1; N < MAX_QTY; N++) {
+      if ((N - 1) * beta >= 180) return 0;   // fanned past a half circle without reaching W
+      if (width3(N, S, beta, phi, rowY ?? unityDepth(S, beta, phi, N)) >= W) return N;
+    }
+    return MAX_QTY;
+  }
+  // Unity distance equals the audience distance; quantity is the fewest that cover the width at -3 dB on the audience row.
+  function auto(W, A, phi, force) {
+    const S = spacingFor(A, 0, phi);
+    let N = qtyFor(W, S, 0, phi, A);
+    if ((force === 'odd' && N % 2 === 0) || (force === 'even' && N % 2 === 1)) N++;
+    return { N, S };
+  }
+  return { unity, limit, spacingFor, splayFor, radius, unityDepth, limitDepth, speakers, width6, width3, qtyFor, auto, gaps, MAX_QTY };
+})();
+if (typeof module !== 'undefined') module.exports = UAD;
+</script>
+
+<script>
+(() => {
+'use strict';
+const FT = 3.280839895;
+const $ = id => document.getElementById(id);
+const rad = d => d * Math.PI / 180;
+
+const FIELDS = {
+  W:    { label: 'Target Width',  len: true, min: 0.1, max: 9999, step: 0.5,
+          hint: '要覆蓋的總寬度，通常是觀眾區寬度。\nTotal width to cover.' },
+  A:    { label: 'Audience Dist', len: true, min: 0.1, max: 999, step: 0.1,
+          hint: '喇叭到第一排觀眾的距離。Auto 會讓 Unity 剛好落在這裡。\nDistance to the nearest listeners. Auto puts Unity here.' },
+  phi:  { label: 'Speaker Coverage', unit: '°', min: 5, max: 179, step: 5,
+          hint: '單支喇叭的水平覆蓋角（-6 dB）。\nNominal horizontal coverage, -6 dB.' },
+  N:    { label: 'Quantity', unit: 'pcs', min: 1, max: 99, step: 1, int: true,
+          hint: '喇叭數量。\nNumber of speakers.' },
+  S:    { label: 'Spacing', len: true, min: 0.05, max: 999, step: 0.1,
+          hint: '相鄰兩支喇叭中心的距離。\nCentre-to-centre distance.' },
+  beta: { label: 'Splay', unit: '°', min: 0, max: 179, step: 1,
+          hint: '相鄰兩支喇叭軸線的夾角，0 是直線排列。\nAngle between neighbouring axes, 0 = straight line.' },
+  D:    { label: 'Unity Dist', len: true, min: 0.1, max: 999, step: 0.1,
+          hint: '相鄰喇叭在 -6 dB 交會的距離，覆蓋從這裡開始（McCarthy：間距 × FAR ÷ 2）。\nWhere neighbours cross at -6 dB and coverage starts.' },
+};
+FIELDS.SW = { label: 'Stage Width', len: true, min: 0.5, max: 9999, step: 0.5,
+  hint: '舞台寬度。圖上是俯視，喇叭排在台唇前面，會算出最外側喇叭離台邊多遠。\nStage width, seen from above. The speakers stand just in front of the lip.' };
+FIELDS.SD = { label: 'Stage Depth', len: true, min: 0.5, max: 9999, step: 0.5,
+  hint: '舞台深度，只用來把舞台畫成正確比例。\nStage depth, only used to draw the stage to scale.' };
+// Nominal horizontal coverage (-6 dB) in the normal orientation, from the manufacturers' data sheets.
+const SPEAKERS = {
+  'L-Acoustics': {
+    'X': [['5XT', 110], ['X4i', 110], ['X6i', 90], ['X8', 100], ['X8i', 90], ['X12 直立', 60], ['X12 橫放', 90]],
+    'S': [['Syva', 140], ['Soka', 140]],
+    'K': [['Kiva II', 100], ['Kara II 70°', 70], ['Kara II 110°', 110]],
+    'A': [['A10 70°', 70], ['A10 110°', 110], ['A15 70°', 70], ['A15 110°', 110]],
+  },
+  'd&b audiotechnik': {
+    'E': [['E4', 100], ['E5', 100], ['E6', 100], ['E8', 90], ['E12', 80], ['E12-D', 110]],
+    'xS': [['4S', 100], ['5S', 100], ['8S', 100], ['10S', 75], ['10S-D', 110], ['12S', 75], ['12S-D', 110], ['44S', 90]],
+    'T': [['T10 點聲源', 90], ['T10 線陣列', 105]],
+    'Y': [['Y7P', 75], ['Y10P', 110], ['Y8', 80], ['Y12', 120]],
+    'V': [['V7P', 75], ['V10P', 110]],
+    'SL': [['XSL8', 80], ['XSL12', 120]],
+  },
+  'Meyer Sound': {
+    'MM / UP': [['MM-4XP', 80], ['UP-4slim', 100], ['UPM-1P / 1XP', 100]],
+    'Ultra': [['UPJunior', 80], ['UPJ-1P', 80], ['UPA-1P', 100], ['UPQ-D1', 80], ['UPQ-D2', 50], ['UPQ-D3', 80]],
+    'ULTRA-X': [['ULTRA-X20', 110], ['ULTRA-X22', 80], ['ULTRA-X23', 110], ['ULTRA-X40', 110], ['ULTRA-X42', 70]],
+    'LEO': [['LINA', 100], ['LEOPARD', 110]],
+  },
+};
+const BRAND_SHORT = { 'L-Acoustics': 'L-Acoustics', 'd&b audiotechnik': 'd&b', 'Meyer Sound': 'Meyer' };
+// A model id is "brand|model"; the series is only a step in the picker.
+function findSpeaker(id) {
+  const [b, m] = String(id).split('|');
+  for (const [series, list] of Object.entries(SPEAKERS[b] || {})) { const hit = list.find(x => x[0] === m); if (hit) return { brand: b, series, angle: hit[1] }; }
+  return null;
+}
+const speakerAngle = id => findSpeaker(id)?.angle ?? null;
+const speakerLabel = () => state.spk ? esc(modelName(state.spk.split('|')[1])) + ' · ' + speakerAngle(state.spk) + '°' : T('自訂', 'Custom');
+const MODES = {
+  auto:    { tab: ['自動', 'Auto'], title: ['自動（快速設計）', 'Auto (Quick Design)'], sub: ['給寬度與觀眾距離，算出數量與間距', 'Give the width and audience distance, get quantity and spacing'], inputs: ['W', 'A', 'phi'], solved: ['N', 'S'] },
+  qty:     { tab: ['數量', 'Quantity'], title: ['求數量', 'Find Quantity'], sub: ['已知間距，要幾支才蓋得滿', 'Spacing is known: how many to cover the width'], inputs: ['W', 'S', 'beta', 'phi'], solved: ['N'] },
+  unity:   { tab: ['Unity', 'Unity'], title: ['求 Unity 距離', 'Find Unity Distance'], sub: ['已知擺法，覆蓋從哪裡開始', 'Layout is known: where coverage starts'], inputs: ['N', 'S', 'beta', 'phi'], solved: ['D'] },
+  spacing: { tab: ['間距', 'Spacing'], title: ['求間距', 'Find Spacing'], sub: ['已知 Unity 距離，間距要多少', 'Unity distance is known: what spacing'], inputs: ['N', 'D', 'beta', 'phi'], solved: ['S'] },
+  splay:   { tab: ['張角', 'Splay'], title: ['求張角', 'Find Splay'], sub: ['已知間距與 Unity 距離，張角要多少', 'Spacing and Unity distance are known: what splay'], inputs: ['N', 'D', 'S', 'phi'], solved: ['beta'] },
+};
+const TOGGLES = [['grid', '格線', 'Grid'], ['coords', '座標', 'X,Y'], ['angles', '角度', 'Angles'], ['lines', 'Unity 線', 'Lines'], ['coverage', '覆蓋', 'Coverage'], ['aud', '觀眾', 'Audience'], ['stage', '舞台', 'Stage']];
+
+const state = {
+  mode: 'auto', unit: 'm', force: 'auto', theme: 'dark', lang: 'en', help: false,
+  txt: { W: '14', A: '3', phi: '90', N: '4', S: '4', beta: '0', D: '3', SW: '14', SD: '10' },
+  show: { grid: true, coords: true, angles: true, lines: true, coverage: true, aud: true, stage: true },
+  spk: '', menu: '',
+  view: { zoom: 1, panX: 0, panY: 0 },
+  ruler: false, measure: [], openHint: null,
+};
+let lastDraw = null;
+
+/* ---------- language ---------- */
+const T = (zh, en) => state.lang === 'en' ? en : zh;
+const L = pair => pair[state.lang === 'en' ? 1 : 0];
+// Messages stored as "中文\nEnglish": show the line for the current language.
+const two = msg => { const [zh, en] = String(msg).split('\n'); return state.lang === 'en' ? (en ?? zh) : zh; };
+const ZH_LABEL = { W: '目標寬度', A: '觀眾距離', phi: '喇叭覆蓋角', N: '數量', S: '間距', beta: '張角', D: 'Unity 距離', SW: '舞台寬度', SD: '舞台深度' };
+const fieldLabel = key => T(ZH_LABEL[key], FIELDS[key].label);
+const EN_MODEL = { '直立': 'upright', '橫放': 'on its side', '點聲源': 'point source', '線陣列': 'line array' };
+const modelName = m => state.lang === 'en' ? m.replace(/直立|橫放|點聲源|線陣列/g, w => EN_MODEL[w]) : m;
+
+/* ---------- state <-> URL ---------- */
+let saveTimer = 0;
+function saveToUrl() { clearTimeout(saveTimer); saveTimer = setTimeout(writeUrl, 400); }
+function writeUrl() {
+  const p = new URLSearchParams({ mode: state.mode, unit: state.unit, force: state.force, theme: state.theme, lang: state.lang, ...state.txt });
+  if (state.spk) p.set('spk', state.spk);
+  p.set('hide', Object.keys(state.show).filter(k => !state.show[k]).join('.'));
+  try { history.replaceState(null, '', '#' + p.toString()); } catch (e) { /* some file:// contexts refuse; sharing just isn't available there */ }
+}
+function loadFromUrl() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (Object.hasOwn(MODES, p.get('mode') ?? '')) state.mode = p.get('mode');
+  if (['m', 'ft'].includes(p.get('unit'))) state.unit = p.get('unit');
+  if (['auto', 'odd', 'even'].includes(p.get('force'))) state.force = p.get('force');
+  if (['dark', 'light'].includes(p.get('theme'))) state.theme = p.get('theme');
+  let saved = null;
+  try { saved = localStorage.getItem('uad-lang'); } catch (e) { /* storage may be blocked; the default language still works */ }
+  for (const v of [saved, p.get('lang')]) if (['zh', 'en'].includes(v)) state.lang = v;
+  for (const k in FIELDS) if (p.has(k)) state.txt[k] = p.get(k).replace(/[^0-9.eE+-]/g, '').slice(0, 12);
+  if (speakerAngle(p.get('spk')) === Number(state.txt.phi)) state.spk = p.get('spk');
+  for (const k of (p.get('hide') || '').split('.')) if (Object.hasOwn(state.show, k)) state.show[k] = false;
+}
+
+/* ---------- numbers ---------- */
+function parseField(key, text = state.txt[key]) {
+  const f = FIELDS[key], v = Number(String(text).trim());
+  if (String(text).trim() === '' || !isFinite(v)) return null;
+  const lo = f.len && state.unit === 'ft' ? f.min * FT : f.min, hi = f.len && state.unit === 'ft' ? f.max * FT : f.max;
+  if (v < lo || v > hi || (f.int && v !== Math.round(v))) return null;
+  return v;
+}
+const esc = t => String(t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const unitOf = key => FIELDS[key].len ? state.unit : FIELDS[key].unit;
+const unitText = key => unitOf(key) === 'pcs' ? T('支', 'pcs') : unitOf(key);
+function fmt(v, digits = 2) {
+  if (v == null || Number.isNaN(v)) return '—';
+  if (!isFinite(v)) return '∞';
+  return v.toFixed(digits);
+}
+const fmtLen = v => v == null ? '—' : isFinite(v) ? `${fmt(v)} ${state.unit}` : T('無上限', 'No limit');
+const tidy = v => String(Math.round(v * 100) / 100);
+// Two decimals, but never rounded past a field's limits (0.164 ft must not become 0.16).
+const tidyIn = (v, lo, hi) => {
+  let r = Math.round(v * 100) / 100;
+  if (r < lo) r = Math.ceil(lo * 100 - 1e-9) / 100;
+  if (r > hi) r = Math.floor(hi * 100 + 1e-9) / 100;
+  return String(r);
+};
+
+/* ---------- solve ---------- */
+function solve() {
+  const mode = MODES[state.mode], v = {};
+  let ok = true;
+  for (const key of mode.inputs) {
+    v[key] = parseField(key);
+    const el = $('in-' + key);
+    if (el) el.classList.toggle('invalid', v[key] == null);
+    if (v[key] == null) ok = false;
+  }
+  if (!ok) return { error: '請檢查標紅的欄位\nCheck the highlighted input' };
+
+  let { N, S, beta, phi, D } = v;
+  const aud = state.show.aud || state.mode === 'auto' ? parseField('A') : null;
+  const warnings = [];
+  if (state.mode === 'auto') {
+    beta = 0; D = v.A;
+    ({ N, S } = UAD.auto(v.W, v.A, phi, state.force));
+    if (N >= UAD.MAX_QTY) return { error: `需要超過 ${UAD.MAX_QTY - 1} 支，請縮小寬度或拉遠觀眾距離\nMore than ${UAD.MAX_QTY - 1} speakers needed: reduce the width or move the audience back` };
+  } else if (state.mode === 'qty') {
+    if (beta >= phi) return { error: '張角大於等於覆蓋角，相鄰喇叭不會交會\nSplay ≥ coverage: neighbours never meet' };
+    N = UAD.qtyFor(v.W, S, beta, phi, aud ?? undefined);
+    if (N === 0) return { error: '這個張角會讓陣列捲成弧形，到不了這個寬度\nThis splay curls the array before it reaches that width' };
+    if (N >= UAD.MAX_QTY) return { error: `需要超過 ${UAD.MAX_QTY - 1} 支，請加大間距或縮小寬度\nMore than ${UAD.MAX_QTY - 1} speakers needed: widen the spacing or reduce the width` };
+  } else if (state.mode === 'spacing') {
+    if (beta >= phi) return { error: '張角大於等於覆蓋角，相鄰喇叭不會交會\nSplay ≥ coverage: neighbours never meet' };
+    S = UAD.spacingFor(D, beta, phi);
+  } else if (state.mode === 'splay') {
+    beta = UAD.splayFor(D, S, phi);
+    const floor = UAD.unity(S, 0, phi);
+    if (D < floor * 0.995) warnings.push(`這個間距達不到 Unity ${fmtLen(D)}，0° 張角時最短是 ${fmtLen(floor)}。\nUnity ${fmtLen(D)} is not reachable with this spacing; the shortest, at 0° splay, is ${fmtLen(floor)}.`);
+  }
+
+  const U = UAD.unity(S, beta, phi), L = UAD.limit(S, beta, phi);
+  const r = {
+    N, S, beta, phi, U, L,
+    unityDepth: UAD.unityDepth(S, beta, phi, N), limitDepth: UAD.limitDepth(S, beta, phi, N),
+    aud: state.show.aud ? aud : null,
+    stage: state.show.stage ? parseField('SW') : null,
+    stageDepth: state.show.stage ? parseField('SD') : null,
+    warnings, audNote: null, gaps: [], edge: null,
+    row: aud ?? UAD.unityDepth(S, beta, phi, N), rowIsAud: aud != null,
+  };
+  r.fanned = (N - 1) * beta >= 178;   // end speakers aim sideways or backwards: a width on a row in front means nothing
+  r.w3 = r.fanned ? null : UAD.width3(N, S, beta, phi, r.row); r.w6 = r.fanned ? null : UAD.width6(N, S, beta, phi, r.row);
+  for (const key of ['A', 'SW', 'SD']) { const el = $('in-' + key); if (el && !mode.inputs.includes(key)) el.classList.toggle('invalid', parseField(key) == null); }
+  if (r.stage != null) r.edge = r.stage / 2 - Math.max(...UAD.speakers(N, S, beta).map(s => Math.abs(s.x)));
+  if (r.aud != null) r.gaps = UAD.gaps(N, S, beta, phi, r.aud).filter(([a, b]) => isFinite(a) && isFinite(b) && b - a > 0.005);
+  if (!isFinite(U) && N >= 2) warnings.push('張角大於等於覆蓋角，相鄰喇叭不會交會，中間永遠有缺口。\nSplay ≥ coverage: neighbours never meet, so there is always a gap between them.');
+  else if (r.fanned) warnings.push('陣列張開到半圈，最外側喇叭朝向側面，寬度不計算。\nThe array fans out to a half circle and the end speakers face sideways, so no width is given.');
+  if (r.aud != null && N >= 2 && isFinite(U) && !r.fanned) {
+    if (r.gaps.length) {
+      const len = r.gaps.map(([a, b]) => b - a), total = len.reduce((a, b) => a + b, 0);
+      r.audNote = ['bad', T(`第一排 ${fmtLen(r.aud)} 有 ${len.length} 個缺口，最大 ${fmtLen(Math.max(...len))}，合計 ${fmtLen(total)}`, `First row at ${fmtLen(r.aud)}: ${len.length} gap${len.length > 1 ? 's' : ''}, largest ${fmtLen(Math.max(...len))}, total ${fmtLen(total)}`)];
+    }
+    else if (N >= 3 && r.aud > r.limitDepth * 1.01) r.audNote = ['bad', T(`觀眾 ${fmtLen(r.aud)} 超過 Limit 深度 ${fmtLen(r.limitDepth)}，三支以上重疊`, `Audience at ${fmtLen(r.aud)} is beyond the Limit depth of ${fmtLen(r.limitDepth)}: three or more speakers overlap`)];
+    else r.audNote = ['good', T(`觀眾 ${fmtLen(r.aud)} 在 Unity 與 Limit 深度之間，第一排沒有缺口`, `Audience at ${fmtLen(r.aud)} is between the Unity and Limit depths, with no gaps on the first row`)];
+  }
+  return r;
+}
+
+/* ---------- panel ---------- */
+function buildModes() {
+  $('apphead').innerHTML = `<b>UAD</b><span>Uncoupled Array Designer v2.0</span>
+    <button id="btn-help" aria-label="${T('使用說明', 'Help')}">?</button><button id="btn-lang" aria-label="Language">${T('EN', '中')}</button>`;
+  $('modes').innerHTML = Object.entries(MODES).map(([k, m]) =>
+    `<button data-mode="${k}" aria-pressed="${k === state.mode}">${L(m.tab)}</button>`).join('');
+  $('legend').innerHTML = `<h3>${T('圖例', 'Legend')}</h3><div class="legend">
+      <span data-lg="lines" style="color:var(--unity)">${T('Unity：相鄰喇叭 -6 dB 交會，覆蓋起點', 'Unity: -6 dB crossover, coverage starts')}</span>
+      <span data-lg="lines" class="dash" style="color:var(--limit)">${T('Limit：三支開始重疊，覆蓋終點', 'Limit: three speakers overlap, coverage ends')}</span>
+      <span data-lg="aud" class="dash" style="color:var(--aud)">${T('觀眾：第一排的位置，紅色粗線是缺口', 'Aud: the first row; red marks a gap')}</span></div>`;
+  $('about').innerHTML = `<summary>${T('免責聲明・計算定義', 'Disclaimer ・ Definitions')}</summary>` + T(
+    `<p>本軟體僅供聲學理論估算參考，數值基於理想物理模型。嚴禁將本軟體數據用於任何吊掛、結構負重或安全性計算。開發者不對計算結果及任何使用衍生問題負責。</p>
+     <p><b>Unity / Limit</b> 採 Bob McCarthy 的定義：Unity = 間距 × FAR ÷ 2，Limit = 間距 × FAR（FAR = 1 ÷ sin(覆蓋角 ÷ 2)），也就是沿覆蓋邊緣從喇叭量到交會點的距離。有張角時以同樣的幾何延伸。<br>
+     <b>深度</b> 是交會點到喇叭連線的垂直深度，等同 Daniel Lundberg 計算機的 D-Unity / D-Max。<br>
+     <b>寬度</b> 在觀眾第一排那條直線上量（沒開「觀眾」時改在 Unity 線上）。-3 dB 寬度是最外側喇叭單獨比它正對位置小 3 dB 的地方，含往外側多出來的距離衰減；指向性以平滑鐘形估算，是本工具自己的假設。</p>`,
+    `<p>Theoretical estimates only, based on an ideal physical model. Using these figures for rigging, structural loading or any safety calculation is PROHIBITED. The developer is not responsible for the results or any consequence of their use.</p>
+     <p><b>Unity / Limit</b> follow Bob McCarthy: Unity = spacing × FAR ÷ 2, Limit = spacing × FAR (FAR = 1 ÷ sin(coverage ÷ 2)), i.e. the distance from the speaker along its coverage edge to the crossing point. Splayed arrays extend the same geometry.<br>
+     <b>Depth</b> is the straight-out depth of that point from the speaker line, the same as D-Unity / D-Max in Daniel Lundberg's calculator.<br>
+     <b>Widths</b> are measured on the straight first row (on the Unity line when Audience is off). The -3 dB width ends where the outer speaker alone is 3 dB below the spot it faces, with the extra distance out to the side included; the pattern is taken as a smooth bell shape, which is this tool's own assumption.</p>`);
+}
+function inputRow(key) {
+  const f = FIELDS[key], open = state.openHint === key;
+  return `<div class="row"><label for="in-${key}">${fieldLabel(key)}<button class="info" data-hint="${key}" aria-label="${T('說明', 'About this field')}">ⓘ</button></label>
+    <div class="num"><button data-step="${key}" data-dir="-1" aria-label="${T('減少', 'Decrease')}">−</button>
+    <input id="in-${key}" data-key="${key}" inputmode="decimal" autocomplete="off" value="${esc(state.txt[key])}">
+    <button data-step="${key}" data-dir="1" aria-label="${T('增加', 'Increase')}">+</button><span class="unit">${unitText(key)}</span></div>
+    ${open ? `<div class="hint">${two(f.hint)}</div>` : ''}</div>`;
+}
+function buildInputs() {
+  const mode = MODES[state.mode];
+  // One menu: Custom plus the brands; pointing at (or tapping) a brand opens its models, grouped by series.
+  const speakerRow = `<div class="row"><label>${T('喇叭', 'Speaker')}</label><div class="dd" id="dd">
+    <button class="dd-btn" id="dd-btn" aria-haspopup="true" aria-expanded="false"><span id="dd-label">${speakerLabel()}</span><i>▾</i></button>
+    <div class="dd-menu" id="dd-menu" hidden><button class="dd-item" data-model="">${T('自訂', 'Custom')}</button>` +
+    Object.entries(SPEAKERS).map(([brand, tree]) => `<div class="dd-brand"><button class="dd-item" data-brand="1">${esc(brand)}<i>▸</i></button><div class="dd-sub">` +
+      Object.entries(tree).map(([series, list]) => `<div class="dd-group"><h4>${esc(series)} ${T('系列', 'Series')}</h4>` + list.map(([m, a]) =>
+        `<button class="dd-item" data-model="${esc(brand + '|' + m)}" aria-pressed="${state.spk === brand + '|' + m}">${esc(modelName(m))}<small>${a}°</small></button>`).join('') + `</div>`).join('') +
+      `</div></div>`).join('') + `</div></div></div>`;
+  let html = `<h2>${L(mode.title)}</h2><div class="sub">${L(mode.sub)}</div>` + mode.inputs.map(k => (k === 'phi' ? speakerRow : '') + inputRow(k)).join('');
+  if (state.mode === 'auto') {
+    html += `<div class="row"><label>${T('數量奇偶', 'Force Qty')}</label><div class="seg" id="force">` +
+      [['auto', T('自動', 'Auto')], ['odd', T('奇數', 'Odd')], ['even', T('偶數', 'Even')]].map(([k, t]) =>
+        `<button data-force="${k}" aria-pressed="${k === state.force}">${t}</button>`).join('') + `</div></div>`;
+  }
+  html += `<div class="sep"></div>` + mode.solved.map(key =>
+    `<div class="row solved"><label>${fieldLabel(key)}<button class="info" data-hint="${key}" aria-label="${T('說明', 'About this field')}">ⓘ</button></label>
+     <div class="value" id="out-${key}">—</div>${state.openHint === key ? `<div class="hint">${two(FIELDS[key].hint)}</div>` : ''}</div>`).join('');
+  if (state.mode === 'auto') html += `<div class="note">${T('要微調數量、間距或張角：切到 Unity 分頁，數值會帶過去。', 'To fine-tune quantity, spacing or splay, switch to the Unity tab; the values carry over.')}</div>`;
+  const extra = [];
+  if (state.mode !== 'auto' && state.show.aud) extra.push('A');
+  if (state.show.stage) extra.push('SW', 'SD');
+  if (extra.length) html += `<div class="sep"></div>` + extra.map(inputRow).join('') +
+    `<div class="note">${extra.includes('A')
+      ? T('觀眾距離決定寬度量在哪一排；舞台尺寸只是參考，不影響計算。', 'Audience distance sets the row the widths are measured on; the stage size is for reference only.')
+      : T('舞台尺寸只是參考，不影響計算。', 'The stage size is for reference only.')}</div>`;
+  $('inputs').innerHTML = html;
+}
+function buildToolbar() {
+  $('toolbar').innerHTML = `<button class="tbtn menu" id="btn-show" aria-expanded="${state.menu === 'show'}">${T('顯示', 'View')} ▾</button>
+     <div class="pop ${state.menu === 'show' ? 'open' : ''}" id="pop-show">` + TOGGLES.map(([k, zh, en]) =>
+    `<label><input type="checkbox" data-show="${k}" ${state.show[k] ? 'checked' : ''}>${T(zh, en)}</label>`).join('') +
+    `</div><span class="spacer"></span>
+     <button class="tbtn" id="btn-ruler" aria-pressed="${state.ruler}">📏<span class="lbl"> ${T('量尺', 'Ruler')}</span></button>
+     <button class="tbtn" id="btn-reset">${T('重設', 'Reset')}<span class="lbl">${T('視角', ' View')}</span></button>
+     <button class="tbtn" id="btn-unit">${state.unit === 'm' ? 'm → ft' : 'ft → m'}</button>
+     <button class="tbtn" id="btn-theme">${state.theme === 'dark' ? `☀️<span class="lbl"> ${T('淺色', 'Light')}</span>` : `🌙<span class="lbl"> ${T('深色', 'Dark')}</span>`}</button>
+     <button class="tbtn" id="btn-export" aria-haspopup="true" aria-expanded="${state.menu === 'export'}">${T('匯出', 'Export')} ▾</button>
+     <div class="xpop ${state.menu === 'export' ? 'open' : ''}" id="pop-export">
+     <button id="btn-png">${T('圖片 PNG', 'Image (PNG)')}<small>${T('目前畫面存成圖檔', 'Save the current view as a picture')}</small></button>
+     <button id="btn-report">${T('報表', 'Report')}<small>${T('一頁摘要，可列印或存成 PDF', 'One-page summary to print or save as PDF')}</small></button></div>`;
+}
+function showResults(r) {
+  const mode = MODES[state.mode];
+  for (const key of mode.solved) {
+    const el = $('out-' + key);
+    if (!el) continue;
+    const val = r.error ? null : { N: r.N, S: r.S, beta: r.beta, D: r.U }[key];
+    el.innerHTML = `${key === 'N' ? (val == null ? '—' : val) : fmt(val, key === 'beta' ? 1 : 2)}<small>${unitText(key)}</small>`;
+  }
+  if (r.error) {
+    $('results').innerHTML = `<h3>${T('結果', 'Results')}</h3><div class="note">—</div>`;
+    return;
+  }
+  // Carry the solved layout into the other modes, without touching what the user typed in this one.
+  const carry = { N: String(Math.min(r.N, FIELDS.N.max)), S: tidyIn(r.S, FIELDS.S.min * (state.unit === 'ft' ? FT : 1), Infinity), beta: tidy(r.beta), D: isFinite(r.U) ? tidy(r.U) : state.txt.D };
+  for (const key in carry) if (!mode.inputs.includes(key)) state.txt[key] = carry[key];
+
+  const dist = v => v == null ? '—' : isFinite(v) ? fmtLen(v) : '∞';
+  const depth = v => isFinite(v) ? T(`，深度 ${fmtLen(v)}`, `, depth ${fmtLen(v)}`) : '';
+  const rowText = isFinite(r.row) ? (r.rowIsAud ? T('第一排 ', 'first row, ') : T('Unity 線 ', 'Unity line, ')) + fmtLen(r.row) : '—';
+  $('results').innerHTML = `<h3>${T('結果', 'Results')}</h3>
+    ${r.warnings.map(w => `<div class="warn" style="margin-bottom:8px">⚠️ ${two(w)}</div>`).join('')}
+    <dl class="res">
+      <dt class="u">Unity<small>${T('覆蓋起點', 'Coverage starts')}${depth(r.unityDepth)}</small></dt><dd class="u">${dist(r.U)}</dd>
+      <dt class="l">Limit<small>${T('覆蓋終點', 'Coverage ends')}${r.N >= 3 ? depth(r.limitDepth) : ''}</small></dt><dd class="l">${r.N >= 3 ? fmtLen(r.L) : `<span style="font-weight:500;font-size:13px">${T('3 支以上才有', 'needs 3 or more')}</span>`}</dd>
+      <dt>${T('建議寬度 (-3 dB)', 'Rec. Width (-3 dB)')}<small>${T('量在', 'Measured on the ')}${rowText}</small></dt><dd>${dist(r.w3)}</dd>
+      <dt>${T('最大寬度 (-6 dB)', 'Max Width (-6 dB)')}<small>${T('兩側覆蓋邊緣之間', 'Between the outer coverage edges')}</small></dt><dd class="minor">${dist(r.w6)}</dd>
+      ${r.edge != null ? `<dt>${T('台邊距離', 'Stage Edge')}<small>${r.edge < 0 ? T('最外側喇叭超出台邊', 'Outer speaker is past the stage edge') : T('最外側喇叭到台邊', 'Outer speaker to the stage edge')}</small></dt><dd class="minor" ${r.edge < 0 ? 'style="color:var(--result)"' : ''}>${fmtLen(r.edge)}</dd>` : ''}
+    </dl>
+    ${r.audNote ? `<div class="chip ${r.audNote[0]}">${r.audNote[1]}</div>` : ''}`;
+}
+
+/* ---------- drawing ---------- */
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function draw(r) {
+  const svg = $('svg'), w = svg.clientWidth, h = svg.clientHeight;
+  const c = Object.fromEntries(['bg-canvas', 'text', 'text-sec', 'text-dim', 'accent', 'result', 'unity', 'limit', 'aud', 'grid', 'axis', 'cov', 'spk', 'spk-line', 'warn-bg'].map(k => [k, css('--' + k)]));
+  const o = [`<rect width="${w}" height="${h}" fill="${c['bg-canvas']}"/>`];
+  const halo = `paint-order="stroke" stroke="${css('--bg-canvas')}" stroke-width="4" stroke-linejoin="round"`;
+  const text = (x, y, s, fill, size = 11, extra = '') => o.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${fill}" font-size="${size}" ${extra}>${s}</text>`);
+  const line = (x1, y1, x2, y2, stroke, extra = '') => o.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" ${extra}/>`);
+
+  if (r.error) {
+    text(w / 2, h / 2, two(r.error), c.result, 15, 'text-anchor="middle" font-weight="600"');
+    svg.innerHTML = o.join('');
+    lastDraw = null;
+    return;
+  }
+
+  const { N, S, beta, phi, U, L } = r, spk = UAD.speakers(N, S, beta);
+  const dir = a => [Math.sin(rad(a)), Math.cos(rad(a))];
+  const reach = isFinite(L) ? L : (isFinite(U) ? 1.5 * U : 3 * S);
+  const fitReach = Math.min(reach, isFinite(U) ? 2.6 * U : reach);
+
+  // Fit: speakers plus their cones out to a sensible reach, and the audience line.
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  const grow = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); };
+  for (const s of spk) {
+    grow(s.x, s.y);
+    for (const a of [s.aim - phi / 2, s.aim, s.aim + phi / 2]) { const [dx, dy] = dir(a); grow(s.x + dx * fitReach, s.y + dy * fitReach); }
+  }
+  if (r.aud != null) grow(0, r.aud);
+  // Plan view: the deck runs upstage from the lip. Only part of a deep stage is fitted, so the coverage stays large.
+  const deck = r.stage == null ? null : (r.stageDepth ?? r.stage / 2);
+  if (deck != null) { grow(-r.stage / 2, 0); grow(r.stage / 2, 0); grow(0, y0 - Math.min(deck, 0.3 * (y1 - y0))); }
+  const padTop = 96, pad = w < 500 ? 16 : 40;   // a phone has no room to give away at the sides
+  const base = Math.max(0.0001, Math.min((w - 2 * pad) / Math.max(x1 - x0, 1e-6), (h - pad - padTop) / Math.max(y1 - y0, 1e-6)));
+  const scale = base * state.view.zoom, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const ox = w / 2 + state.view.panX, oy = (h + padTop - pad) / 2 + state.view.panY;
+  const X = x => ox + (x - cx) * scale, Y = y => oy + (y - cy) * scale;
+  lastDraw = { scale, toWorld: (sx, sy) => [(sx - ox) / scale + cx, (sy - oy) / scale + cy] };
+
+  if (state.show.grid) {
+    const raw = 70 / scale, pow = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / pow;
+    const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * pow;
+    const [wx0, wy0] = lastDraw.toWorld(0, 0), [wx1, wy1] = lastDraw.toWorld(w, h);
+    for (let i = Math.ceil(wx0 / step); i * step <= wx1; i++) {
+      line(X(i * step), 0, X(i * step), h, i === 0 ? c.axis : c.grid, i === 0 ? 'stroke-width="1.5"' : '');
+      text(X(i * step) + 3, h - 5, +(i * step).toPrecision(6), c['text-dim'], 10);
+    }
+    for (let i = Math.ceil(wy0 / step); i * step <= wy1; i++) {
+      line(0, Y(i * step), w, Y(i * step), i === 0 ? c.axis : c.grid, i === 0 ? 'stroke-width="1.5"' : '');
+      text(4, Y(i * step) - 3, +(i * step).toPrecision(6), c['text-dim'], 10);
+    }
+  }
+
+  const gap = N > 1 ? Math.hypot(X(spk[1].x) - X(spk[0].x), Y(spk[1].y) - Y(spk[0].y)) : Infinity;
+  const size = Math.max(10, Math.min(30, gap * 0.45));
+
+  if (deck != null) {
+    // Seen from above: the lip passes just behind the rearmost cabinet, the deck is drawn to scale upstage of it.
+    const xa = X(-r.stage / 2), xb = X(r.stage / 2);
+    const yl = Math.min(...spk.map(s => Y(s.y) - Math.cos(rad(s.aim)) * size * 0.7 - Math.abs(Math.sin(rad(s.aim))) * size * 0.33)) - 5;
+    const yt = yl - deck * scale;
+    o.push(`<rect x="${xa.toFixed(1)}" y="${yt.toFixed(1)}" width="${(xb - xa).toFixed(1)}" height="${(yl - yt).toFixed(1)}" fill="${c['text-dim']}" fill-opacity="0.13" stroke="${c['text-sec']}"/>`);
+    line(xa, yl, xb, yl, c['text-sec'], 'stroke-width="2.5"');
+    text(Math.max(xa, 0) + 8, Math.max(yt, 0) + 17, `${T('舞台', 'Stage')} ${fmt(r.stage)} × ${fmtLen(deck)}`, c['text-sec'], 11, 'font-weight="600"');
+  }
+
+  if (state.show.coverage) {
+    for (const s of spk) {
+      for (const [a, extra] of [[s.aim - phi / 2, ''], [s.aim + phi / 2, ''], [s.aim, 'stroke-dasharray="2 3"']]) {
+        const [dx, dy] = dir(a);
+        line(X(s.x), Y(s.y), X(s.x + dx * reach), Y(s.y + dy * reach), c.cov, extra);
+      }
+    }
+  }
+
+  if (r.aud != null) {
+    // The first row only spans what matters: the covered width at that depth, or the stage if that is wider.
+    let half = r.stage != null ? r.stage / 2 : 0;
+    for (const s of spk) {
+      const dy = Math.max(r.aud - s.y, 0), edge = a => Math.abs(s.x + dy * Math.tan(rad(Math.max(-55, Math.min(55, a)))));
+      half = Math.max(half, Math.abs(s.x), edge(s.aim - phi / 2), edge(s.aim + phi / 2));
+    }
+    line(X(-half), Y(r.aud), X(half), Y(r.aud), c.aud, 'stroke-width="2" stroke-dasharray="9 5"');
+    for (const e of [-half, half]) line(X(e), Y(r.aud) - 6, X(e), Y(r.aud) + 6, c.aud, 'stroke-width="2"');
+    // Label beside the right end when there is room; otherwise above it, or below when the speakers are that close.
+    const audLabel = `${T('觀眾', 'Aud.')} ${fmtLen(r.aud)}`, beside = X(half) + 12 + audLabel.length * 8 < w;
+    text(beside ? X(half) + 10 : Math.min(X(half), w - 6), Y(r.aud) + (beside ? 4 : Y(r.aud) - Y(0) > 44 ? -10 : 19), audLabel, c.aud, 12, `text-anchor="${beside ? 'start' : 'end'}" font-weight="600" ` + halo);
+    for (const [a, b] of r.gaps) {
+      line(X(a), Y(r.aud), X(b), Y(r.aud), c.result, 'stroke-width="6" stroke-linecap="butt"');
+      if (X(b) - X(a) > 36) text((X(a) + X(b)) / 2, Y(r.aud) - 8, fmt(b - a), c.result, 11, 'text-anchor="middle" font-weight="700" ' + halo);
+    }
+  }
+
+  if (state.show.lines) {
+    // Each speaker's arc at Unity (and at Limit) radius; neighbours' arcs meet exactly at the crossover points.
+    const scallop = (dist, stroke, extra) => {
+      if (!isFinite(dist)) return;
+      for (const s of spk) {
+        const [ax, ay] = dir(s.aim - phi / 2), [bx, by] = dir(s.aim + phi / 2), rr = (dist * scale).toFixed(1);
+        o.push(`<path d="M${X(s.x + ax * dist).toFixed(1)} ${Y(s.y + ay * dist).toFixed(1)} A${rr} ${rr} 0 0 0 ${X(s.x + bx * dist).toFixed(1)} ${Y(s.y + by * dist).toFixed(1)}" fill="none" stroke="${stroke}" ${extra || 'stroke-width="2"'}/>`);
+      }
+    };
+    if (N >= 3) scallop(L, c.limit, 'stroke-dasharray="6 5" stroke-width="1.5" opacity="0.8"');
+    scallop(U, c.unity, '');
+    const mid = spk[Math.floor((N - 1) / 2)], [mx, my] = dir(mid.aim);
+    if (isFinite(U)) {
+      if (N >= 2) for (let i = 0; i < N - 1; i++) {
+        const [ex, ey] = dir(spk[i].aim + phi / 2);
+        o.push(`<circle cx="${X(spk[i].x + ex * U).toFixed(1)}" cy="${Y(spk[i].y + ey * U).toFixed(1)}" r="3.5" fill="${c.unity}"/>`);
+      }
+      text(X(mid.x + mx * U), Y(mid.y + my * U) + 16, `Unity ${fmtLen(U)}`, c.unity, 12, 'text-anchor="middle" font-weight="700" ' + halo);
+      if (N >= 2) {
+        const [ex, ey] = dir(mid.aim + phi / 2);
+        text(X(mid.x + ex * U) + 7, Y(mid.y + ey * U) - 6, `${T('深度', 'depth')} ${fmt(r.unityDepth)}`, c['text-dim'], 10.5);
+      }
+    }
+    if (N >= 3 && isFinite(L)) text(X(mid.x + mx * L), Y(mid.y + my * L) + 16, `Limit ${fmtLen(L)}`, c.limit, 12, 'text-anchor="middle" font-weight="700" ' + halo);
+  }
+
+  spk.forEach((s, i) => {
+    const [fx, fy] = dir(s.aim), px = fy, py = -fx, sx = X(s.x), sy = Y(s.y);
+    const bx = sx - fx * size * 0.7, by = sy - fy * size * 0.7;
+    const pts = [[sx - px * size / 2, sy - py * size / 2], [sx + px * size / 2, sy + py * size / 2], [bx + px * size * 0.33, by + py * size * 0.33], [bx - px * size * 0.33, by - py * size * 0.33]];
+    o.push(`<polygon points="${pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${c.spk}" stroke="${c['spk-line']}"/>`);
+    o.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="2.5" fill="${c.accent}"/>`);
+    // One label block per speaker. When they are close together the blocks alternate between two rows,
+    // and only when even that is too tight does every k-th speaker get one.
+    const rows = gap < 84 ? 2 : 1, every = Math.max(1, Math.ceil(84 / (gap * rows))), centre = Math.floor((N - 1) / 2);
+    if ((i - centre) % every !== 0) return;
+    const fanLabels = state.show.angles && beta > 0.001, far = rows === 2 && Math.abs((i - centre) / every) % 2 === 1;
+    let off = size * 0.7 + (deck != null ? 44 : 34) + (far ? (fanLabels ? 30 : 16) : 0);
+    if (state.show.coords) { text(sx - fx * off, sy - fy * off + 4, `(${fmt(s.x, 1)}, ${fmt(s.y, 1)})`, c.text, 11, 'text-anchor="middle" font-weight="600" ' + halo); off += 15; }
+    if (rows === 2 && !fanLabels) off += 16;   // the lone 0 deg label clears the second row
+    if (state.show.angles && (beta > 0.001 || i === centre)) text(sx - fx * off, sy - fy * off + 4, `${s.aim > 0 ? '+' : ''}${fmt(s.aim, 1)}°`, c.accent, 10.5, 'text-anchor="middle"');
+  });
+  if (N >= 2 && gap > 70) {
+    const a = spk[Math.floor((N - 1) / 2)], b = spk[Math.floor((N - 1) / 2) + 1];
+    // Dimension sits just behind the pair, on the side away from the audience.
+    const back = size * 0.7 + (deck != null ? 21 : 10), [afx, afy] = dir(a.aim), [bfx, bfy] = dir(b.aim);
+    const ax = X(a.x) - afx * back, ay = Y(a.y) - afy * back, bx = X(b.x) - bfx * back, by = Y(b.y) - bfy * back;
+    const label = `${fmt(S)} ${state.unit}`, half = label.length * 3.4 + 6, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
+    const mx2 = (ax + bx) / 2, my2 = (ay + by) / 2;
+    line(ax, ay, mx2 - ux * half, my2 - uy * half, c['text-sec'], 'marker-start="url(#arr)"');
+    line(mx2 + ux * half, my2 + uy * half, bx, by, c['text-sec'], 'marker-end="url(#arr)"');
+    text(mx2, my2 + 4, label, c.text, 11, 'text-anchor="middle" font-weight="600"');
+    o.unshift(`<defs><marker id="arr" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7" fill="none" stroke="${c['text-sec']}"/></marker></defs>`);
+  }
+
+  if (state.measure.length) {
+    const p = state.measure.map(([x, y]) => [X(x), Y(y)]);
+    for (const [px, py] of p) { line(px - 6, py, px + 6, py, c.result, 'stroke-width="2"'); line(px, py - 6, px, py + 6, c.result, 'stroke-width="2"'); }
+    if (p.length === 2) {
+      const d = Math.hypot(state.measure[1][0] - state.measure[0][0], state.measure[1][1] - state.measure[0][1]);
+      const mx2 = (p[0][0] + p[1][0]) / 2, my2 = (p[0][1] + p[1][1]) / 2, label = fmtLen(d);
+      line(p[0][0], p[0][1], p[1][0], p[1][1], c.result, 'stroke-width="2" stroke-dasharray="5 3"');
+      o.push(`<rect x="${(mx2 - label.length * 4.2 - 6).toFixed(1)}" y="${(my2 - 11).toFixed(1)}" width="${(label.length * 8.4 + 12).toFixed(1)}" height="22" rx="5" fill="${c['bg-canvas']}" stroke="${c.result}"/>`);
+      text(mx2, my2 + 4.5, label, c.result, 12.5, 'text-anchor="middle" font-weight="700"');
+    }
+  }
+  svg.innerHTML = o.join('');
+}
+
+/* ---------- update ---------- */
+let lastResult = null;
+function update() {
+  lastResult = solve();
+  showResults(lastResult);
+  draw(lastResult);
+  document.querySelectorAll('[data-lg]').forEach(el => { el.hidden = !state.show[el.dataset.lg]; });
+  document.querySelector('.legend').closest('section').hidden = !state.show.lines && !state.show.aud;
+  saveToUrl();
+}
+const redraw = () => lastResult && draw(lastResult);
+function rebuild() {
+  document.documentElement.dataset.theme = state.theme;
+  document.documentElement.lang = T('zh-Hant', 'en');
+  buildModes(); buildInputs(); buildToolbar(); buildHelp();
+  $('svg').classList.toggle('ruler', state.ruler);
+  update();
+}
+function resetView() { state.view = { zoom: 1, panX: 0, panY: 0 }; state.measure = []; }
+
+/* ---------- help ---------- */
+function helpFigure() {
+  // Three 90 deg speakers, 120 px apart: Unity where neighbouring edges cross, Limit where an edge meets the neighbour's axis.
+  const xs = [80, 200, 320], y0 = 44, o = [];
+  for (const x of xs) {
+    o.push(`<line x1="${x}" y1="${y0}" x2="${x - 150}" y2="${y0 + 150}" stroke="var(--cov)"/><line x1="${x}" y1="${y0}" x2="${x + 150}" y2="${y0 + 150}" stroke="var(--cov)"/>`);
+    o.push(`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + 150}" stroke="var(--cov)" stroke-dasharray="2 3"/>`);
+    o.push(`<polygon points="${x - 11},${y0} ${x + 11},${y0} ${x + 7},${y0 - 15} ${x - 7},${y0 - 15}" fill="var(--spk)" stroke="var(--spk-line)"/>`);
+  }
+  o.push(`<line x1="20" y1="${y0 + 60}" x2="380" y2="${y0 + 60}" stroke="var(--unity)" stroke-width="2"/>`);
+  o.push(`<line x1="20" y1="${y0 + 120}" x2="380" y2="${y0 + 120}" stroke="var(--limit)" stroke-width="1.5" stroke-dasharray="6 5"/>`);
+  for (const x of [140, 260]) o.push(`<circle cx="${x}" cy="${y0 + 60}" r="4" fill="var(--unity)"/>`);
+  for (const x of xs) o.push(`<circle cx="${x}" cy="${y0 + 120}" r="4" fill="var(--limit)"/>`);
+  o.push(`<line x1="200" y1="${y0 - 26}" x2="320" y2="${y0 - 26}" stroke="var(--text-sec)"/><line x1="200" y1="${y0 - 31}" x2="200" y2="${y0 - 21}" stroke="var(--text-sec)"/><line x1="320" y1="${y0 - 31}" x2="320" y2="${y0 - 21}" stroke="var(--text-sec)"/>`);
+  const t = (x, y, s, fill, extra = '') => o.push(`<text x="${x}" y="${y}" fill="${fill}" font-size="12" ${extra}>${s}</text>`);
+  t(260, y0 - 31, T('間距', 'Spacing'), 'var(--text)', 'text-anchor="middle"');
+  t(386, y0 + 64, 'Unity', 'var(--unity)', 'font-weight="700"');
+  t(386, y0 + 124, 'Limit', 'var(--limit)', 'font-weight="700"');
+  t(140, y0 + 30, T('有缺口', 'gap'), 'var(--result)', 'text-anchor="middle"');
+  t(200, y0 + 95, T('剛好接滿', 'even coverage'), 'var(--text)', 'text-anchor="middle"');
+  t(140, y0 + 146, T('三支重疊', 'three overlap'), 'var(--text-dim)', 'text-anchor="middle"');
+  return `<svg viewBox="0 0 440 205" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">${o.join('')}</svg>`;
+}
+function buildHelp() {
+  document.body.classList.toggle('helping', state.help);
+  if (!state.help) { $('help').innerHTML = ''; return; }
+  const zh = `
+    <h2>這個工具做什麼</h2>
+    <p>前補聲這類「各自獨立、排成一排」的喇叭，要放幾支、間距多少，觀眾才不會聽到中間有洞或重疊太多。這個工具用 Bob McCarthy 的非耦合陣列方法，把答案算出來並畫成俯視圖。</p>
+    <h2>三個步驟</h2>
+    <ol><li>上方選一個模式。不確定就用「自動」。</li>
+      <li>填數字。喇叭可以直接從選單挑型號，覆蓋角會自動帶入；也可以自己輸入角度。</li>
+      <li>看「結果」和右邊的圖。改任何數字，圖和結果都會立刻更新。</li></ol>
+    <h2>Unity 和 Limit</h2>
+    <figure>${helpFigure()}</figure>
+    <ul><li><b>Unity</b>：相鄰兩支喇叭的覆蓋邊緣（-6 dB）交會的地方。比它近，兩支之間有缺口；從這裡開始，覆蓋才接得起來。</li>
+      <li><b>Limit</b>：再往後，一支喇叭的邊緣碰到隔壁喇叭的正前方，開始有三支同時重疊。超過這裡，梳狀濾波會越來越明顯。</li>
+      <li>觀眾第一排最好落在 Unity 和 Limit 之間。</li>
+      <li>Unity／Limit 的數字是沿著覆蓋邊緣量的距離；旁邊小字的「深度」是從喇叭那條線垂直往前量的距離，現場拉皮尺用這個。有張角時，量的是最靠中間那個交會點，從最前面那支喇叭的位置算起。</li></ul>
+    <h2>五個模式</h2>
+    <table><tr><th>模式</th><th>你填</th><th>它算</th></tr>
+      <tr><td>自動</td><td>目標寬度、觀眾距離、覆蓋角</td><td>數量和間距，讓 Unity 剛好落在觀眾距離</td></tr>
+      <tr><td>數量</td><td>目標寬度、間距、張角、覆蓋角</td><td>要幾支才蓋得滿</td></tr>
+      <tr><td>Unity</td><td>數量、間距、張角、覆蓋角</td><td>Unity 距離（覆蓋從哪裡開始）</td></tr>
+      <tr><td>間距</td><td>數量、Unity 距離、張角、覆蓋角</td><td>間距</td></tr>
+      <tr><td>張角</td><td>數量、Unity 距離、間距、覆蓋角</td><td>張角</td></tr></table>
+    <p>切換模式時，上一個模式算出來的擺法會帶過去，所以可以先用「自動」得到起點，再切到「Unity」微調。張角是相鄰兩支喇叭之間的夾角，0 代表全部朝正前方、排成直線。</p>
+    <h2>結果怎麼讀</h2>
+    <table>
+      <tr><td>建議寬度 (-3 dB)</td><td>在第一排上，最外側喇叭只比它正對的位置小 3 dB 以內的寬度。最外側沒有鄰居可以補，所以抓保守一點。目標寬度就是跟這個數字比。</td></tr>
+      <tr><td>最大寬度 (-6 dB)</td><td>兩側覆蓋邊緣碰到第一排的位置之間的寬度，是覆蓋的極限。</td></tr>
+      <tr><td>台邊距離</td><td>最外側喇叭到舞台邊緣的距離。負值代表喇叭超出舞台，會變紅字。</td></tr>
+      <tr><td>綠色／紅色提示</td><td>告訴你第一排是在 Unity 之內、剛好在範圍內，還是超過 Limit。第一排有缺口時會列出幾個、多長。</td></tr></table>
+    <p>寬度量在哪一排，會寫在數字下面的小字。有開「觀眾」就量在你填的觀眾距離；沒開就量在 Unity 線上（Auto 模式一律量在觀眾距離）。</p>
+    <h2>看圖與操作</h2>
+    <ul><li>圖是俯視：舞台在上、觀眾在下，喇叭排在台唇前面。</li>
+      <li>橘色實線是 Unity，灰色虛線是 Limit，紫色虛線是觀眾第一排，上面的紅色粗線是沒被蓋到的缺口。</li>
+      <li>拖曳可以移動畫面，滾輪或雙指可以縮放，「重設視角」回到原位。</li>
+      <li>「量尺」：開啟後在圖上點兩個點（或按住拖曳），會顯示兩點之間的距離。</li>
+      <li>上方的勾選可以開關格線、座標、角度、Unity 線、覆蓋線、觀眾、舞台。</li>
+      <li>可切換 m／ft 與深淺色。</li></ul>
+    <h2>匯出</h2>
+    <ul><li><b>圖片 PNG</b>：把目前看到的圖存成圖檔。</li>
+      <li><b>報表</b>：一頁摘要，含圖、輸入、結果與提示，可以直接列印或存成 PDF。</li></ul>
+    <h2>假設與限制</h2>
+    <ul><li>喇叭當成水平對稱、覆蓋角固定的理想音源；實際喇叭的覆蓋角會隨頻率改變。</li>
+      <li>內建型號的角度是原廠公布的標稱水平覆蓋角。可轉號角的型號只列正常擺法；號角轉向或非對稱模式請自行輸入角度。</li>
+      <li>只算水平面上的幾何，不含垂直覆蓋、反射、延遲與等化。</li>
+      <li>-3 dB 寬度假設指向性是平滑的鐘形，這是本工具自己的估算方式。</li>
+      <li>結果是設計的起點，最後仍以現場量測為準。</li></ul>
+    <p class="fine">Unity／Limit 依 Bob McCarthy〈Uncoupled Array Design: Beginnings and Endings〉；深度對應 Daniel Lundberg 計算機的 D-Unity／D-Max。本軟體僅供聲學理論估算，嚴禁用於任何吊掛、結構負重或安全性計算。</p>`;
+  const en = `
+    <h2>What this tool does</h2>
+    <p>For front fills and other speakers that stand apart in a row: how many you need and how far apart, so the audience hears neither holes nor too much overlap. It uses Bob McCarthy's uncoupled array method and draws the answer as a plan view.</p>
+    <h2>Three steps</h2>
+    <ol><li>Pick a mode at the top. If unsure, use Auto.</li>
+      <li>Fill in the numbers. Choose a speaker model from the menu to fill in its coverage angle, or type the angle yourself.</li>
+      <li>Read Results and the drawing. Both update as soon as you change anything.</li></ol>
+    <h2>Unity and Limit</h2>
+    <figure>${helpFigure()}</figure>
+    <ul><li><b>Unity</b>: where the coverage edges (-6 dB) of two neighbours cross. Closer than this there is a gap between them; from here on the coverage joins up.</li>
+      <li><b>Limit</b>: further back, one speaker's edge reaches the spot straight in front of its neighbour, and three speakers start to overlap. Beyond it, comb filtering grows.</li>
+      <li>The first row should sit between Unity and Limit.</li>
+      <li>The Unity / Limit figures are measured along the coverage edge. The small "depth" figure is measured straight out from the speaker line: use that one with a tape measure. With splay it is the crossover nearest the centre, measured from the front-most speaker.</li></ul>
+    <h2>The five modes</h2>
+    <table><tr><th>Mode</th><th>You give</th><th>It finds</th></tr>
+      <tr><td>Auto</td><td>Target width, audience distance, coverage</td><td>Quantity and spacing, with Unity landing on the audience distance</td></tr>
+      <tr><td>Quantity</td><td>Target width, spacing, splay, coverage</td><td>How many speakers cover the width</td></tr>
+      <tr><td>Unity</td><td>Quantity, spacing, splay, coverage</td><td>Unity distance (where coverage starts)</td></tr>
+      <tr><td>Spacing</td><td>Quantity, Unity distance, splay, coverage</td><td>Spacing</td></tr>
+      <tr><td>Splay</td><td>Quantity, Unity distance, spacing, coverage</td><td>Splay</td></tr></table>
+    <p>The layout solved in one mode carries over when you switch, so you can start in Auto and fine-tune in Unity. Splay is the angle between neighbouring speakers; 0 means all face straight ahead in a line.</p>
+    <h2>Reading the results</h2>
+    <table>
+      <tr><td>Rec. Width (-3 dB)</td><td>The width on the first row within which the outer speaker is no more than 3 dB below the spot it faces. The outer speakers have no neighbour to fill in, so this is the cautious figure. The target width is checked against it.</td></tr>
+      <tr><td>Max Width (-6 dB)</td><td>The width between the points where the outer coverage edges reach the first row: the limit of coverage.</td></tr>
+      <tr><td>Stage Edge</td><td>Distance from the outer speaker to the edge of the stage. Negative, shown in red, means the speaker is past the stage.</td></tr>
+      <tr><td>Green / red note</td><td>Says whether the first row is inside Unity, in range, or beyond Limit, and lists any gaps on it with their lengths.</td></tr></table>
+    <p>The small text under each width says which row it is measured on: your audience distance when Audience is on, otherwise the Unity line (Auto always uses the audience distance).</p>
+    <h2>The drawing</h2>
+    <ul><li>It is a plan view: stage at the top, audience below, speakers just in front of the stage lip.</li>
+      <li>Solid orange is Unity, dashed grey is Limit, dashed purple is the first row, and thick red on it marks an uncovered gap.</li>
+      <li>Drag to pan, scroll or pinch to zoom, Reset View to go back.</li>
+      <li>Ruler: turn it on, then click two points (or press and drag) to read the distance between them.</li>
+      <li>The checkboxes switch the grid, coordinates, angles, Unity lines, coverage lines, audience and stage on or off.</li>
+      <li>Switch between m and ft, and between light and dark.</li></ul>
+    <h2>Export</h2>
+    <ul><li><b>Image (PNG)</b>: saves the current view as a picture.</li>
+      <li><b>Report</b>: a one-page summary with the drawing, inputs, results and notes, ready to print or save as PDF.</li></ul>
+    <h2>Assumptions and limits</h2>
+    <ul><li>Speakers are treated as ideal sources with a symmetric, fixed horizontal coverage angle; real coverage changes with frequency.</li>
+      <li>Built-in models use the manufacturers' nominal horizontal coverage. Rotatable horns are listed in their normal orientation only; type the angle yourself for a rotated horn or an asymmetric mode.</li>
+      <li>Horizontal geometry only: no vertical coverage, reflections, delay or EQ.</li>
+      <li>The -3 dB width assumes a smooth bell-shaped pattern, which is this tool's own estimate.</li>
+      <li>Treat the result as a starting point and confirm by measurement on site.</li></ul>
+    <p class="fine">Unity / Limit after Bob McCarthy, "Uncoupled Array Design: Beginnings and Endings"; depth matches D-Unity / D-Max in Daniel Lundberg's calculator. Theoretical acoustic estimates only: PROHIBITED for rigging, structural loading or any safety calculation.</p>`;
+  $('help').innerHTML = `<div class="page"><div class="bar"><h1>${T('UAD 使用說明', 'UAD Guide')}</h1><button id="help-close">${T('關閉', 'Close')}</button></div>${T(zh, en)}</div>`;
+}
+$('apphead').addEventListener('click', e => {
+  const id = e.target.id;
+  if (id === 'btn-lang') {
+    state.lang = state.lang === 'en' ? 'zh' : 'en';
+    try { localStorage.setItem('uad-lang', state.lang); } catch (err) { /* storage may be blocked; the choice still holds for this visit */ }
+    rebuild();
+  } else if (id === 'btn-help') { state.help = true; buildHelp(); }
+});
+$('help').addEventListener('click', e => { if (e.target.id === 'help-close') { state.help = false; buildHelp(); } });
+
+/* ---------- panel events ---------- */
+function stepField(key, dir) {
+  const f = FIELDS[key], cur = parseField(key), k = f.len && state.unit === 'ft' ? FT : 1;
+  const lo = f.min * k, hi = f.max * k;
+  // Snap to the step grid in the direction of travel, so 4.24 -> 4.3 -> 4.4 and 4.24 -> 4.2 -> 4.1.
+  const snapped = cur == null ? lo : (dir > 0 ? Math.floor(cur / f.step + 1e-9) + 1 : Math.ceil(cur / f.step - 1e-9) - 1) * f.step;
+  state.txt[key] = tidyIn(Math.min(hi, Math.max(lo, snapped)), lo, hi);
+  $('in-' + key).value = state.txt[key];
+  syncSpeaker();
+  update();
+}
+$('modes').addEventListener('click', e => {
+  const m = e.target.dataset.mode;
+  if (!m) return;
+  state.mode = m; state.openHint = null; resetView(); rebuild();
+});
+// A typed coverage angle that no longer matches the chosen model drops back to Custom.
+function syncSpeaker() {
+  if (state.spk && Number(state.txt.phi) !== speakerAngle(state.spk)) { state.spk = ''; if ($('dd-label')) $('dd-label').textContent = T('自訂', 'Custom'); }
+}
+$('inputs').addEventListener('input', e => {
+  const key = e.target.dataset.key;
+  if (!key) return;
+  state.txt[key] = e.target.value;
+  syncSpeaker();
+  update();
+});
+function closeSpeakerMenu() { const m = $('dd-menu'); if (m && !m.hidden) { m.hidden = true; $('dd-btn').setAttribute('aria-expanded', 'false'); } }
+function openSpeakerMenu() {
+  const m = $('dd-menu'), r = $('dd-btn').getBoundingClientRect();
+  m.querySelectorAll('.dd-brand.open').forEach(b => b.classList.remove('open'));
+  m.hidden = false; $('dd-btn').setAttribute('aria-expanded', 'true');
+  // Fixed, so the scrolling panel cannot clip the fly-out; kept inside the window.
+  const top = Math.max(8, Math.min(r.bottom + 4, innerHeight - m.offsetHeight - 8));
+  m.style.top = top + 'px'; m.style.left = r.left + 'px'; m.style.width = r.width + 'px';
+  m.style.setProperty('--room', (innerHeight - top - 12) + 'px');
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#dd')) closeSpeakerMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSpeakerMenu(); if (state.menu) { state.menu = ''; buildToolbar(); } if (state.help) { state.help = false; buildHelp(); } } });
+document.addEventListener('pointerdown', e => { if (state.menu && !e.target.closest('#toolbar')) { state.menu = ''; buildToolbar(); } });
+addEventListener('resize', closeSpeakerMenu);
+$('panel').addEventListener('scroll', closeSpeakerMenu);
+$('inputs').addEventListener('click', e => {
+  const t = e.target, dd = t.closest('#dd button');
+  if (dd) {
+    if (dd.id === 'dd-btn') $('dd-menu').hidden ? openSpeakerMenu() : closeSpeakerMenu();
+    else if (dd.dataset.brand) { const b = dd.parentNode, was = b.classList.contains('open'); $('dd-menu').querySelectorAll('.dd-brand.open').forEach(x => x.classList.remove('open')); b.classList.toggle('open', !was); }
+    else { state.spk = dd.dataset.model; if (state.spk) state.txt.phi = String(speakerAngle(state.spk)); buildInputs(); update(); }
+  } else if (t.dataset.step) {
+    stepField(t.dataset.step, Number(t.dataset.dir));
+  } else if (t.dataset.hint) {
+    state.openHint = state.openHint === t.dataset.hint ? null : t.dataset.hint;
+    buildInputs(); update();
+  } else if (t.dataset.force) {
+    state.force = t.dataset.force;
+    buildInputs(); update();
+  }
+});
+$('inputs').addEventListener('keydown', e => {
+  if (!e.target.dataset.key || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+  e.preventDefault();
+  stepField(e.target.dataset.key, e.key === 'ArrowUp' ? 1 : -1);
+});
+$('toolbar').addEventListener('change', e => {
+  const k = e.target.dataset.show;
+  if (!k) return;
+  state.show[k] = e.target.checked;
+  if (k === 'aud' || k === 'stage') buildInputs();
+  update();
+});
+$('toolbar').addEventListener('click', e => {
+  const btn = e.target.closest('button'), id = btn ? btn.id : '';
+  if (!id) return;
+  if (id === 'btn-show' || id === 'btn-export') { const m = id.slice(4); state.menu = state.menu === m ? '' : m; buildToolbar(); return; }
+  state.menu = '';
+  if (id === 'btn-ruler') { state.ruler = !state.ruler; state.measure = []; rebuild(); }
+  else if (id === 'btn-reset') { resetView(); redraw(); }
+  else if (id === 'btn-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; rebuild(); }
+  else if (id === 'btn-unit') {
+    const k = state.unit === 'm' ? FT : 1 / FT;
+    for (const key in FIELDS) if (FIELDS[key].len) { const f = FIELDS[key], v = Number(state.txt[key]), to = state.unit === 'm' ? FT : 1; if (isFinite(v) && state.txt[key] !== '') state.txt[key] = parseField(key) == null ? tidy(v * k) : tidyIn(v * k, f.min * to, f.max * to); }
+    state.measure = state.measure.map(([x, y]) => [x * k, y * k]);
+    state.unit = state.unit === 'm' ? 'ft' : 'm';
+    rebuild();
+  }
+  else if (id === 'btn-png') { buildToolbar(); exportPng(); }
+  else if (id === 'btn-report') { buildToolbar(); report(); }
+});
+function exportPng() {
+  const svg = $('svg'), w = svg.clientWidth, h = svg.clientHeight;
+  const src = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" font-family="Helvetica, Arial, sans-serif">${svg.innerHTML}</svg>`;
+  const img = new Image();
+  img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = w * 2; cv.height = h * 2;
+    const g = cv.getContext('2d'); g.scale(2, 2); g.drawImage(img, 0, 0);
+    cv.toBlob(blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = `UAD_${state.mode}.png`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
+}
+
+/* ---------- one-page report (print or save as PDF) ---------- */
+function report() {
+  const r = lastResult;
+  if (!r || r.error) return;
+  // Picture: light, fitted, without the ruler - then put the screen back as it was.
+  const keep = { theme: document.documentElement.dataset.theme, view: state.view, measure: state.measure };
+  document.documentElement.dataset.theme = 'light'; state.view = { zoom: 1, panX: 0, panY: 0 }; state.measure = [];
+  draw(r);
+  const svg = $('svg'), pic = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${svg.clientWidth} ${svg.clientHeight}" font-family="Helvetica, Arial, sans-serif">${svg.innerHTML}</svg>`;
+  document.documentElement.dataset.theme = keep.theme; state.view = keep.view; state.measure = keep.measure;
+  draw(r);
+
+  const mode = MODES[state.mode], row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+  const given = mode.inputs.map(k => row(fieldLabel(k), `${esc(state.txt[k])} ${unitText(k)}`));
+  if (state.spk) given.unshift(row(T('喇叭', 'Speaker'), esc(modelName(state.spk.replace('|', ' ')))));
+  if (state.mode !== 'auto' && r.aud != null) given.push(row(fieldLabel('A'), fmtLen(r.aud)));
+  if (r.stage != null) given.push(row(fieldLabel('SW'), fmtLen(r.stage)));
+  if (r.stage != null && r.stageDepth != null) given.push(row(fieldLabel('SD'), fmtLen(r.stageDepth)));
+  const dep = v => T(`（深度 ${fmtLen(v)}）`, ` (depth ${fmtLen(v)})`);
+  const out = [row(fieldLabel('N'), `${r.N} ${unitText('N')}`), row(fieldLabel('S'), fmtLen(r.S)), row(fieldLabel('beta'), `${fmt(r.beta, 1)} °`),
+    row('Unity', isFinite(r.U) ? fmtLen(r.U) + dep(r.unityDepth) : '∞'),
+    row('Limit', r.N >= 3 ? (isFinite(r.L) ? fmtLen(r.L) + dep(r.limitDepth) : '∞') : '—'),
+    row(T('建議寬度 (-3 dB)', 'Rec. Width (-3 dB)'), r.w3 == null ? '—' : isFinite(r.w3) ? fmtLen(r.w3) : '∞'), row(T('最大寬度 (-6 dB)', 'Max Width (-6 dB)'), r.w6 == null ? '—' : isFinite(r.w6) ? fmtLen(r.w6) : '∞')];
+  if (r.edge != null) out.push(row(T('台邊距離', 'Stage Edge'), fmtLen(r.edge)));
+  const notes = [...r.warnings.map(w => '⚠️ ' + two(w)), ...(r.audNote ? [r.audNote[1]] : [])];
+  const where = `${r.rowIsAud ? T('觀眾第一排', 'the first row') : T('Unity 線', 'the Unity line')}${T('（', ' (')}${fmtLen(r.row)}${T('）', ')')}`;
+  $('report').innerHTML = `<div class="bar"><button id="rep-close">${T('關閉', 'Close')}</button><button class="go" id="rep-print">${T('列印／存成 PDF', 'Print / Save as PDF')}</button></div>
+    <div class="page"><h1>Uncoupled Array Designer ・ ${L(mode.title)}</h1>
+    <div class="meta">${new Date().toLocaleDateString(T('zh-TW', 'en-GB'))} ・ AcoustiX Co., Ltd.</div>${pic}
+    <div class="cols"><div><h4>${T('輸入', 'Input')}</h4><table>${given.join('')}</table></div><div><h4>${T('結果', 'Result')}</h4><table>${out.join('')}</table></div></div>
+    ${notes.map(t => `<div class="rnote">${t}</div>`).join('')}
+    <div class="fine">${T(
+      `Unity / Limit 採 Bob McCarthy 的定義（沿覆蓋邊緣量到交會點的距離），深度為垂直深度（Daniel Lundberg 的 D-Unity / D-Max）。寬度在${where}上量，-3 dB 寬度含距離衰減、指向性以平滑鐘形估算。本報表僅供聲學估算參考，不得用於吊掛、結構或安全計算。`,
+      `Unity / Limit follow Bob McCarthy (distance along the coverage edge to the crossing point); depth is the straight-out depth (Daniel Lundberg's D-Unity / D-Max). Widths are measured on ${where}; the -3 dB width includes distance loss and assumes a smooth bell-shaped pattern. Acoustic estimate only: not for rigging, structural or safety calculations.`)}</div></div>`;
+  document.body.classList.add('printing');
+}
+$('report').addEventListener('click', e => {
+  if (e.target.id === 'rep-print') window.print();
+  else if (e.target.id === 'rep-close') { document.body.classList.remove('printing'); $('report').innerHTML = ''; }
+});
+
+/* ---------- canvas gestures ---------- */
+const pointers = new Map();
+let pinch = null;
+const local = e => { const b = $('svg').getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+function zoomAt(sx, sy, factor) {
+  const z = Math.min(60, Math.max(0.08, state.view.zoom * factor)), k = z / state.view.zoom;
+  if (k === 1) return;
+  const svg = $('svg'), px = svg.clientWidth / 2 + state.view.panX, py = (svg.clientHeight + 56) / 2 + state.view.panY;
+  state.view.panX += (sx - px) * (1 - k); state.view.panY += (sy - py) * (1 - k); state.view.zoom = z;
+}
+let dragFrom = null;
+$('svg').addEventListener('pointerdown', e => {
+  try { $('svg').setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+  if (state.menu) { state.menu = ''; buildToolbar(); }
+  pointers.set(e.pointerId, local(e));
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); return; }
+  dragFrom = local(e);
+  if (state.ruler && lastDraw) {
+    const p = lastDraw.toWorld(...dragFrom);
+    // A lone first point (from a click) waits for the second; otherwise start over.
+    state.measure = state.measure.length === 1 ? [state.measure[0], p] : [p];
+    redraw();
+  }
+});
+$('svg').addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId), cur = local(e);
+  pointers.set(e.pointerId, cur);
+  if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch) zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch);
+    pinch = d;
+  } else if (state.ruler && lastDraw) {
+    if (dragFrom && Math.hypot(cur[0] - dragFrom[0], cur[1] - dragFrom[1]) > 4) state.measure = [state.measure[0], lastDraw.toWorld(...cur)];
+  } else {
+    state.view.panX += cur[0] - prev[0]; state.view.panY += cur[1] - prev[1];
+  }
+  redraw();
+});
+for (const type of ['pointerup', 'pointercancel']) $('svg').addEventListener(type, e => { pointers.delete(e.pointerId); pinch = null; dragFrom = null; });
+$('svg').addEventListener('wheel', e => {
+  e.preventDefault();
+  zoomAt(...local(e), Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.004)));
+  redraw();
+}, { passive: false });
+new ResizeObserver(redraw).observe($('view'));
+
+loadFromUrl();
+rebuild();
+window.UADApp = { state, solve };
+})();
+</script>
+</body>
+</html>
