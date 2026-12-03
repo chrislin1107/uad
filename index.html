@@ -420,11 +420,28 @@ const modelName = m => state.lang === 'en' ? m.replace(/直立|橫放|點聲源|
 /* ---------- state <-> URL ---------- */
 let saveTimer = 0;
 function saveToUrl() { clearTimeout(saveTimer); saveTimer = setTimeout(writeUrl, 400); }
-function writeUrl() {
+function urlState() {
   const p = new URLSearchParams({ mode: state.mode, unit: state.unit, force: state.force, theme: state.theme, lang: state.lang, ...state.txt });
   if (state.spk) p.set('spk', state.spk);
   p.set('hide', Object.keys(state.show).filter(k => !state.show[k]).join('.'));
-  try { history.replaceState(null, '', '#' + p.toString()); } catch (e) { /* some file:// contexts refuse; sharing just isn't available there */ }
+  return p.toString();
+}
+function writeUrl() {
+  try { history.replaceState(null, '', '#' + urlState()); } catch (e) { /* some file:// contexts refuse; Copy Link still builds its own address */ }
+}
+// A link that reopens this exact design. A copy opened from disk has no address others can use, so it points at the published page.
+const PUBLIC_URL = 'https://chrislin1107.github.io/uad/';
+function toast(msg) {
+  const el = document.createElement('div');
+  el.textContent = msg;
+  el.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;background:var(--text);color:var(--bg-app);font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.3)';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1800);
+}
+async function copyLink() {
+  const link = (location.protocol === 'file:' ? PUBLIC_URL : location.origin + location.pathname) + '#' + urlState();
+  try { await navigator.clipboard.writeText(link); toast(T('連結已複製', 'Link copied')); }
+  catch (e) { window.prompt(T('複製這個連結', 'Copy this link'), link); }   // clipboard blocked: show it so it can be copied by hand
 }
 function loadFromUrl() {
   const p = new URLSearchParams(location.hash.slice(1));
@@ -595,6 +612,7 @@ function buildToolbar() {
      <button class="tbtn" id="btn-theme">${state.theme === 'dark' ? `☀️<span class="lbl"> ${T('淺色', 'Light')}</span>` : `🌙<span class="lbl"> ${T('深色', 'Dark')}</span>`}</button>
      <button class="tbtn" id="btn-export" aria-haspopup="true" aria-expanded="${state.menu === 'export'}">${T('匯出', 'Export')} ▾</button>
      <div class="xpop ${state.menu === 'export' ? 'open' : ''}" id="pop-export">
+     <button id="btn-link">${T('複製連結', 'Copy Link')}<small>${T('別人打開就是這組設定', 'Opens this exact design for someone else')}</small></button>
      <button id="btn-png">${T('圖片 PNG', 'Image (PNG)')}<small>${T('目前畫面存成圖檔', 'Save the current view as a picture')}</small></button>
      <button id="btn-report">${T('報表', 'Report')}<small>${T('一頁摘要，可列印或存成 PDF', 'One-page summary to print or save as PDF')}</small></button></div>`;
 }
@@ -1025,6 +1043,7 @@ $('toolbar').addEventListener('click', e => {
     state.unit = state.unit === 'm' ? 'ft' : 'm';
     rebuild();
   }
+  else if (id === 'btn-link') { buildToolbar(); copyLink(); }
   else if (id === 'btn-png') { buildToolbar(); exportPng(); }
   else if (id === 'btn-report') { buildToolbar(); report(); }
 });
