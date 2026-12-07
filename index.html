@@ -55,6 +55,8 @@ body {
 .num input.invalid { border-color: var(--result); color: var(--result); }
 .num .unit { width: 26px; color: var(--text-dim); font-size: 12px; }
 .row.solved label { color: var(--accent); font-weight: 600; }
+.row.solved .num input { background: var(--bg-solved); font-weight: 700; font-size: 17px; }
+.note button.back { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; margin-left: 6px; text-decoration: underline; cursor: pointer; }
 .row.solved .value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--bg-solved); color: var(--text); border-radius: 8px; padding: 2px 10px; min-width: 110px; text-align: right; }
 .row.solved .value small { font-size: 12px; font-weight: 400; color: var(--text-dim); margin-left: 4px; }
 .row select { width: 176px; height: 30px; font: inherit; font-size: 13px; color: var(--text); background: var(--bg-field); border: 1px solid var(--border); border-radius: 7px; padding: 0 6px; }
@@ -398,7 +400,7 @@ function findSpeaker(id) {
 const speakerAngle = id => findSpeaker(id)?.angle ?? null;
 const speakerLabel = () => state.spk ? esc(modelName(state.spk.split('|')[1])) + ' · ' + speakerAngle(state.spk) + '°' : T('自訂', 'Custom');
 const MODES = {
-  auto:    { tab: ['自動', 'Auto'], title: ['自動（快速設計）', 'Auto (Quick Design)'], sub: ['給寬度與觀眾距離，算出數量與間距', 'Give the width and audience distance, get quantity and spacing'], inputs: ['W', 'A', 'phi'], solved: ['N', 'S'] },
+  auto:    { tab: ['自動', 'Auto'], title: ['自動（快速設計）', 'Auto (Quick Design)'], sub: ['給寬度與觀眾距離，算出數量與間距，可再微調', 'Give the width and audience distance, get quantity and spacing, then fine-tune'], inputs: ['W', 'A', 'phi'], solved: ['N', 'S'] },
   qty:     { tab: ['數量', 'Quantity'], title: ['求數量', 'Find Quantity'], sub: ['已知間距，要幾支才蓋得滿', 'Spacing is known: how many to cover the width'], inputs: ['W', 'S', 'beta', 'phi'], solved: ['N'] },
   unity:   { tab: ['Unity', 'Unity'], title: ['求 Unity 距離', 'Find Unity Distance'], sub: ['已知擺法，覆蓋從哪裡開始', 'Layout is known: where coverage starts'], inputs: ['N', 'S', 'beta', 'phi'], solved: ['D'] },
   spacing: { tab: ['間距', 'Spacing'], title: ['求間距', 'Find Spacing'], sub: ['已知 Unity 距離，間距要多少', 'Unity distance is known: what spacing'], inputs: ['N', 'D', 'beta', 'phi'], solved: ['S'] },
@@ -407,7 +409,7 @@ const MODES = {
 const TOGGLES = [['grid', '格線', 'Grid'], ['coords', '座標', 'X,Y'], ['angles', '角度', 'Angles'], ['lines', 'Unity 線', 'Lines'], ['coverage', '覆蓋', 'Coverage'], ['aud', '觀眾', 'Audience'], ['stage', '舞台', 'Stage']];
 
 const state = {
-  mode: 'auto', unit: 'm', force: 'auto', theme: 'dark', lang: 'en', help: false,
+  mode: 'auto', unit: 'm', force: 'auto', tuned: false, theme: 'dark', lang: 'en', help: false,
   txt: { W: '14', A: '3', phi: '90', N: '4', S: '4', beta: '0', D: '3', SW: '14', SD: '10' },
   show: { grid: true, coords: true, angles: true, lines: true, coverage: true, aud: true, stage: true },
   spk: '', menu: '',
@@ -432,6 +434,7 @@ function saveToUrl() { clearTimeout(saveTimer); saveTimer = setTimeout(writeUrl,
 function urlState() {
   const p = new URLSearchParams({ mode: state.mode, unit: state.unit, force: state.force, theme: state.theme, lang: state.lang, ...state.txt });
   if (state.spk) p.set('spk', state.spk);
+  if (state.tuned) p.set('tuned', '1');
   p.set('hide', Object.keys(state.show).filter(k => !state.show[k]).join('.'));
   return p.toString();
 }
@@ -463,6 +466,7 @@ function loadFromUrl() {
   for (const v of [saved, p.get('lang')]) if (['zh', 'en'].includes(v)) state.lang = v;
   for (const k in FIELDS) if (p.has(k)) state.txt[k] = p.get(k).replace(/[^0-9.eE+-]/g, '').slice(0, 12);
   if (speakerAngle(p.get('spk')) === Number(state.txt.phi)) state.spk = p.get('spk');
+  state.tuned = state.mode === 'auto' && p.get('tuned') === '1';
   for (const k of (p.get('hide') || '').split('.')) if (Object.hasOwn(state.show, k)) state.show[k] = false;
 }
 
@@ -509,8 +513,17 @@ function solve() {
   const warnings = [];
   if (state.mode === 'auto') {
     beta = 0; D = v.A;
-    ({ N, S } = UAD.auto(v.W, v.A, phi, state.force));
-    if (N >= UAD.MAX_QTY) return { error: `需要超過 ${UAD.MAX_QTY - 1} 支，請縮小寬度或拉遠觀眾距離\nMore than ${UAD.MAX_QTY - 1} speakers needed: reduce the width or move the audience back` };
+    const rec = UAD.auto(v.W, v.A, phi, state.force);
+    ({ N, S } = rec);
+    if (N >= UAD.MAX_QTY) rec.N = null;
+    // Auto recommends; once the quantity or spacing is edited by hand, those two fields are the layout.
+    if (state.tuned) {
+      N = parseField('N'); S = parseField('S');
+      for (const key of ['N', 'S']) { const el = $('in-' + key); if (el) el.classList.toggle('invalid', parseField(key) == null); }
+      if (N == null || S == null) return { error: '請檢查標紅的欄位\nCheck the highlighted input', rec };
+    }
+    var autoRec = rec;
+    if (N >= UAD.MAX_QTY) return { rec, error: `需要超過 ${UAD.MAX_QTY - 1} 支，請縮小寬度或拉遠觀眾距離\nMore than ${UAD.MAX_QTY - 1} speakers needed: reduce the width or move the audience back` };
   } else if (state.mode === 'qty') {
     if (beta >= phi) return { error: '張角大於等於覆蓋角，相鄰喇叭不會交會\nSplay ≥ coverage: neighbours never meet' };
     N = UAD.qtyFor(v.W, S, beta, phi, aud ?? undefined);
@@ -532,7 +545,7 @@ function solve() {
     aud: state.show.aud ? aud : null,
     stage: state.show.stage ? parseField('SW') : null,
     stageDepth: state.show.stage ? parseField('SD') : null,
-    warnings, audNote: null, gaps: [], edge: null,
+    warnings, audNote: null, gaps: [], edge: null, rec: autoRec ?? null,
     row: aud ?? UAD.unityDepth(S, beta, phi, N), rowIsAud: aud != null,
   };
   r.fanned = (N - 1) * beta >= 178;   // end speakers aim sideways or backwards: a width on a row in front means nothing
@@ -573,9 +586,9 @@ function buildModes() {
      <b>Depth</b> is the straight-out depth of that point from the speaker line, the same as D-Unity / D-Max in Daniel Lundberg's calculator.<br>
      <b>Widths</b> are measured on the straight first row (on the Unity line when Audience is off). The -3 dB width ends where the outer speaker alone is 3 dB below the spot it faces, with the extra distance out to the side included; the pattern is taken as a smooth bell shape, which is this tool's own assumption.</p>`);
 }
-function inputRow(key) {
+function inputRow(key, cls = '') {
   const f = FIELDS[key], open = state.openHint === key;
-  return `<div class="row"><label for="in-${key}">${fieldLabel(key)}<button class="info" data-hint="${key}" aria-label="${T('說明', 'About this field')}">ⓘ</button></label>
+  return `<div class="row${cls}"><label for="in-${key}">${fieldLabel(key)}<button class="info" data-hint="${key}" aria-label="${T('說明', 'About this field')}">ⓘ</button></label>
     <div class="num"><button data-step="${key}" data-dir="-1" aria-label="${T('減少', 'Decrease')}">−</button>
     <input id="in-${key}" data-key="${key}" inputmode="decimal" autocomplete="off" value="${esc(state.txt[key])}">
     <button data-step="${key}" data-dir="1" aria-label="${T('增加', 'Increase')}">+</button><span class="unit">${unitText(key)}</span></div>
@@ -597,10 +610,10 @@ function buildInputs() {
       [['auto', T('自動', 'Auto')], ['odd', T('奇數', 'Odd')], ['even', T('偶數', 'Even')]].map(([k, t]) =>
         `<button data-force="${k}" aria-pressed="${k === state.force}">${t}</button>`).join('') + `</div></div>`;
   }
-  html += `<div class="sep"></div>` + mode.solved.map(key =>
+  html += `<div class="sep"></div>` + mode.solved.map(key => state.mode === 'auto' ? inputRow(key, ' solved') :
     `<div class="row solved"><label>${fieldLabel(key)}<button class="info" data-hint="${key}" aria-label="${T('說明', 'About this field')}">ⓘ</button></label>
      <div class="value" id="out-${key}">—</div>${state.openHint === key ? `<div class="hint">${two(FIELDS[key].hint)}</div>` : ''}</div>`).join('');
-  if (state.mode === 'auto') html += `<div class="note">${T('要微調數量、間距或張角：切到 Unity 分頁，數值會帶過去。', 'To fine-tune quantity, spacing or splay, switch to the Unity tab; the values carry over.')}</div>`;
+  if (state.mode === 'auto') html += `<div class="note" id="tune-note"></div>`;
   const extra = [];
   if (state.mode !== 'auto' && state.show.aud) extra.push('A');
   if (state.show.stage) extra.push('SW', 'SD');
@@ -633,13 +646,26 @@ function showResults(r) {
     const val = r.error ? null : { N: r.N, S: r.S, beta: r.beta, D: r.U }[key];
     el.innerHTML = `${key === 'N' ? (val == null ? '—' : val) : fmt(val, key === 'beta' ? 1 : 2)}<small>${unitText(key)}</small>`;
   }
+  if (state.mode === 'auto') {
+    const rec = r.rec, has = rec && rec.N != null;
+    if (!state.tuned) for (const key of ['N', 'S']) {
+      if (has) state.txt[key] = key === 'N' ? String(rec.N) : tidyIn(rec.S, FIELDS.S.min * (state.unit === 'ft' ? FT : 1), Infinity);
+      const el = $('in-' + key);
+      if (el) { el.value = has ? state.txt[key] : ''; el.placeholder = '—'; el.classList.remove('invalid'); }
+    }
+    $('tune-note').innerHTML = state.tuned
+      ? (has ? T(`已手動微調。建議值：${rec.N} 支、間距 ${fmtLen(rec.S)}`, `Fine-tuned by hand. Recommended: ${rec.N} pcs at ${fmtLen(rec.S)} spacing`) : T('已手動微調。', 'Fine-tuned by hand.')) +
+        `<button class="back" data-untune="1">${T('回到建議值', 'Back to recommended')}</button>`
+      : T('這是建議值，可以直接改數量或間距微調，結果與圖會跟著更新。改寬度、觀眾距離或覆蓋角會重新建議。要調張角請到 Unity 分頁。',
+          'These are the recommended values. Edit quantity or spacing to fine-tune; the results and drawing follow. Changing width, audience distance or coverage recommends again. For splay, use the Unity tab.');
+  }
   if (r.error) {
     $('results').innerHTML = `<h3>${T('結果', 'Results')}</h3><div class="note">—</div>`;
     return;
   }
   // Carry the solved layout into the other modes, without touching what the user typed in this one.
   const carry = { N: String(Math.min(r.N, FIELDS.N.max)), S: tidyIn(r.S, FIELDS.S.min * (state.unit === 'ft' ? FT : 1), Infinity), beta: tidy(r.beta), D: isFinite(r.U) ? tidy(r.U) : state.txt.D };
-  for (const key in carry) if (!mode.inputs.includes(key)) state.txt[key] = carry[key];
+  for (const key in carry) if (!mode.inputs.includes(key) && !(state.tuned && (key === 'N' || key === 'S'))) state.txt[key] = carry[key];
 
   const dist = v => v == null ? '—' : isFinite(v) ? fmtLen(v) : '∞';
   const depth = v => isFinite(v) ? T(`，深度 ${fmtLen(v)}`, `, depth ${fmtLen(v)}`) : '';
@@ -903,7 +929,7 @@ function buildHelp() {
       <tr><td>Unity</td><td>數量、間距、張角、覆蓋角</td><td>Unity 距離（覆蓋從哪裡開始）</td></tr>
       <tr><td>間距</td><td>數量、Unity 距離、張角、覆蓋角</td><td>間距</td></tr>
       <tr><td>張角</td><td>數量、Unity 距離、間距、覆蓋角</td><td>張角</td></tr></table>
-    <p>切換模式時，上一個模式算出來的擺法會帶過去，所以可以先用「自動」得到起點，再切到「Unity」微調。張角是相鄰兩支喇叭之間的夾角，0 代表全部朝正前方、排成直線。</p>
+    <p>切換模式時，上一個模式算出來的擺法會帶過去，所以可以先用「自動」得到起點，直接在那裡改數量或間距微調；要調張角再切到「Unity」。張角是相鄰兩支喇叭之間的夾角，0 代表全部朝正前方、排成直線。</p>
     <h2>結果怎麼讀</h2>
     <table>
       <tr><td>建議寬度 (-3 dB)</td><td>在第一排上，最外側喇叭只比它正對的位置小 3 dB 以內的寬度。最外側沒有鄰居可以補，所以抓保守一點。目標寬度就是跟這個數字比。</td></tr>
@@ -948,7 +974,7 @@ function buildHelp() {
       <tr><td>Unity</td><td>Quantity, spacing, splay, coverage</td><td>Unity distance (where coverage starts)</td></tr>
       <tr><td>Spacing</td><td>Quantity, Unity distance, splay, coverage</td><td>Spacing</td></tr>
       <tr><td>Splay</td><td>Quantity, Unity distance, spacing, coverage</td><td>Splay</td></tr></table>
-    <p>The layout solved in one mode carries over when you switch, so you can start in Auto and fine-tune in Unity. Splay is the angle between neighbouring speakers; 0 means all face straight ahead in a line.</p>
+    <p>The layout solved in one mode carries over when you switch, so you can start in Auto and fine-tune quantity or spacing right there; switch to Unity to adjust splay. Splay is the angle between neighbouring speakers; 0 means all face straight ahead in a line.</p>
     <h2>Reading the results</h2>
     <table>
       <tr><td>Rec. Width (-3 dB)</td><td>The width on the first row within which the outer speaker is no more than 3 dB below the spot it faces. The outer speakers have no neighbour to fill in, so this is the cautious figure. The target width is checked against it.</td></tr>
@@ -986,6 +1012,12 @@ $('apphead').addEventListener('click', e => {
 $('help').addEventListener('click', e => { if (e.target.id === 'help-close') { state.help = false; buildHelp(); } });
 
 /* ---------- panel events ---------- */
+// In Auto, editing quantity or spacing takes over from the recommendation; editing what it is based on hands it back.
+function touched(key) {
+  if (state.mode !== 'auto') return;
+  if (key === 'N' || key === 'S') state.tuned = true;
+  else if (MODES.auto.inputs.includes(key)) state.tuned = false;
+}
 function stepField(key, dir) {
   const f = FIELDS[key], cur = parseField(key), k = f.len && state.unit === 'ft' ? FT : 1;
   const lo = f.min * k, hi = f.max * k;
@@ -993,13 +1025,14 @@ function stepField(key, dir) {
   const snapped = cur == null ? lo : (dir > 0 ? Math.floor(cur / f.step + 1e-9) + 1 : Math.ceil(cur / f.step - 1e-9) - 1) * f.step;
   state.txt[key] = tidyIn(Math.min(hi, Math.max(lo, snapped)), lo, hi);
   $('in-' + key).value = state.txt[key];
+  touched(key);
   syncSpeaker();
   update();
 }
 $('modes').addEventListener('click', e => {
   const m = e.target.dataset.mode;
   if (!m) return;
-  state.mode = m; state.openHint = null; resetView(); rebuild();
+  state.mode = m; state.tuned = false; state.openHint = null; resetView(); rebuild();
 });
 // A typed coverage angle that no longer matches the chosen model drops back to Custom.
 function syncSpeaker() {
@@ -1009,6 +1042,7 @@ $('inputs').addEventListener('input', e => {
   const key = e.target.dataset.key;
   if (!key) return;
   state.txt[key] = e.target.value;
+  touched(key);
   syncSpeaker();
   update();
 });
@@ -1032,15 +1066,17 @@ $('inputs').addEventListener('click', e => {
   if (dd) {
     if (dd.id === 'dd-btn') $('dd-menu').hidden ? openSpeakerMenu() : closeSpeakerMenu();
     else if (dd.dataset.brand) { const b = dd.parentNode, was = b.classList.contains('open'); $('dd-menu').querySelectorAll('.dd-brand.open').forEach(x => x.classList.remove('open')); b.classList.toggle('open', !was); }
-    else { state.spk = dd.dataset.model; if (state.spk) state.txt.phi = String(speakerAngle(state.spk)); buildInputs(); update(); }
+    else { state.spk = dd.dataset.model; if (state.spk) state.txt.phi = String(speakerAngle(state.spk)); touched('phi'); buildInputs(); update(); }
   } else if (t.dataset.step) {
     stepField(t.dataset.step, Number(t.dataset.dir));
   } else if (t.dataset.hint) {
     state.openHint = state.openHint === t.dataset.hint ? null : t.dataset.hint;
     buildInputs(); update();
   } else if (t.dataset.force) {
-    state.force = t.dataset.force;
+    state.force = t.dataset.force; state.tuned = false;
     buildInputs(); update();
+  } else if (t.dataset.untune) {
+    state.tuned = false; update();
   }
 });
 $('inputs').addEventListener('keydown', e => {
