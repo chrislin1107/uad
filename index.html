@@ -464,16 +464,18 @@ function loadFromUrl() {
   let saved = null;
   try { saved = localStorage.getItem('uad-lang'); } catch (e) { /* storage may be blocked; the default language still works */ }
   for (const v of [saved, p.get('lang')]) if (['zh', 'en'].includes(v)) state.lang = v;
-  for (const k in FIELDS) if (p.has(k)) state.txt[k] = p.get(k).replace(/[^0-9.eE+-]/g, '').slice(0, 12);
+  for (const k in FIELDS) if (p.has(k) && NUM_RE.test(p.get(k).trim())) state.txt[k] = p.get(k).trim().slice(0, 12);   // same check as parseField: anything else keeps the default
   if (speakerAngle(p.get('spk')) === Number(state.txt.phi)) state.spk = p.get('spk');
   state.tuned = state.mode === 'auto' && p.get('tuned') === '1';
   for (const k of (p.get('hide') || '').split('.')) if (Object.hasOwn(state.show, k)) state.show[k] = false;
 }
 
 /* ---------- numbers ---------- */
+// Plain decimals only: Number() would also take 0x10, 0b101, 1e3 or Infinity.
+const NUM_RE = /^[+-]?(\d+\.?\d*|\.\d+)$/;
 function parseField(key, text = state.txt[key]) {
   const f = FIELDS[key], v = Number(String(text).trim());
-  if (String(text).trim() === '' || !isFinite(v)) return null;
+  if (!NUM_RE.test(String(text).trim()) || !isFinite(v)) return null;
   const lo = f.len && state.unit === 'ft' ? f.min * FT : f.min, hi = f.len && state.unit === 'ft' ? f.max * FT : f.max;
   if (v < lo || v > hi || (f.int && v !== Math.round(v))) return null;
   return v;
@@ -535,6 +537,8 @@ function solve() {
   } else if (state.mode === 'splay') {
     beta = UAD.splayFor(D, S, phi);
     const floor = UAD.unity(S, 0, phi);
+    // Spacing and distance carry two decimals: a splay that only makes up for that rounding, or that shows as 0.0°, is 0°.
+    if (beta < 0.05 || D - 0.005 <= UAD.unity(S + 0.005, 0, phi)) beta = 0;
     if (D < floor * 0.995) warnings.push(`這個間距達不到 Unity ${fmtLen(D)}，0° 張角時最短是 ${fmtLen(floor)}。\nUnity ${fmtLen(D)} is not reachable with this spacing; the shortest, at 0° splay, is ${fmtLen(floor)}.`);
   }
 
@@ -551,6 +555,8 @@ function solve() {
   r.fanned = (N - 1) * beta >= 178;   // end speakers aim sideways or backwards: a width on a row in front means nothing
   r.w3 = r.fanned ? null : UAD.width3(N, S, beta, phi, r.row); r.w6 = r.fanned ? null : UAD.width6(N, S, beta, phi, r.row);
   for (const key of ['A', 'SW', 'SD']) { const el = $('in-' + key); if (el && !mode.inputs.includes(key)) el.classList.toggle('invalid', parseField(key) == null); }
+  if (state.mode !== 'auto' && state.show.aud && aud == null) warnings.push('觀眾距離無效，已忽略，寬度改量在 Unity 線。\nAudience distance is invalid and ignored; widths are measured on the Unity line.');
+  if (state.mode !== 'auto' && state.show.stage && (r.stage == null || r.stageDepth == null)) warnings.push('舞台尺寸無效，已忽略。\nStage size is invalid and ignored.');
   if (r.stage != null) r.edge = r.stage / 2 - Math.max(...UAD.speakers(N, S, beta).map(s => Math.abs(s.x)));
   if (r.aud != null) r.gaps = UAD.gaps(N, S, beta, phi, r.aud).filter(([a, b]) => isFinite(a) && isFinite(b) && b - a > 0.005);
   if (!isFinite(U) && N >= 2) warnings.push('張角大於等於覆蓋角，相鄰喇叭不會交會，中間永遠有缺口。\nSplay ≥ coverage: neighbours never meet, so there is always a gap between them.');
@@ -664,7 +670,7 @@ function showResults(r) {
     return;
   }
   // Carry the solved layout into the other modes, without touching what the user typed in this one.
-  const carry = { N: String(Math.min(r.N, FIELDS.N.max)), S: tidyIn(r.S, FIELDS.S.min * (state.unit === 'ft' ? FT : 1), Infinity), beta: tidy(r.beta), D: isFinite(r.U) ? tidy(r.U) : state.txt.D };
+  const carry = { N: String(Math.min(r.N, FIELDS.N.max)), S: tidyIn(r.S, FIELDS.S.min * (state.unit === 'ft' ? FT : 1), Infinity), beta: String(Math.round(r.beta * 10) / 10), D: isFinite(r.U) ? tidy(r.U) : state.txt.D };
   for (const key in carry) if (!mode.inputs.includes(key) && !(state.tuned && (key === 'N' || key === 'S'))) state.txt[key] = carry[key];
 
   const dist = v => v == null ? '—' : isFinite(v) ? fmtLen(v) : '∞';
@@ -1101,7 +1107,7 @@ $('toolbar').addEventListener('click', e => {
   else if (id === 'btn-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; rebuild(); }
   else if (id === 'btn-unit') {
     const k = state.unit === 'm' ? FT : 1 / FT;
-    for (const key in FIELDS) if (FIELDS[key].len) { const f = FIELDS[key], v = Number(state.txt[key]), to = state.unit === 'm' ? FT : 1; if (isFinite(v) && state.txt[key] !== '') state.txt[key] = parseField(key) == null ? tidy(v * k) : tidyIn(v * k, f.min * to, f.max * to); }
+    for (const key in FIELDS) if (FIELDS[key].len) { const f = FIELDS[key], v = Number(state.txt[key]), to = state.unit === 'm' ? FT : 1; if (isFinite(v) && NUM_RE.test(String(state.txt[key]).trim())) state.txt[key] = parseField(key) == null ? tidy(v * k) : tidyIn(v * k, f.min * to, f.max * to); }
     state.measure = state.measure.map(([x, y]) => [x * k, y * k]);
     state.unit = state.unit === 'm' ? 'ft' : 'm';
     rebuild();
