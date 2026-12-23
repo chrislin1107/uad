@@ -182,7 +182,9 @@ body.printing #report { display: block; position: fixed; inset: 0; z-index: 50; 
 #report .fine { color: #666; font-size: 10.5px; margin-top: 10px; }
 @media print {
   html, body { height: auto; overflow: visible; background: #fff; display: block; }
-  #panel, #stage, #help, #report .bar { display: none !important; }
+  body.printing #panel, body.printing #stage, body.printing #help, #report .bar, #help .bar button { display: none !important; }
+  body.helping #panel, body.helping #stage { display: none !important; }
+  body.helping #help { position: static; padding: 0; }
   body.printing #report { position: static; padding: 0; }
   #report .page { max-width: none; }
   #report svg { max-height: 95mm; }
@@ -416,6 +418,7 @@ const state = {
   view: { zoom: 1, panX: 0, panY: 0 },
   ruler: false, measure: [], openHint: null,
 };
+const DEFAULTS = structuredClone(state);
 let lastDraw = null;
 
 /* ---------- language ---------- */
@@ -549,7 +552,7 @@ function solve() {
     aud: state.show.aud ? aud : null,
     stage: state.show.stage ? parseField('SW') : null,
     stageDepth: state.show.stage ? parseField('SD') : null,
-    warnings, audNote: null, gaps: [], edge: null, rec: autoRec ?? null,
+    warnings, audNote: null, widthNote: null, gaps: [], edge: null, rec: autoRec ?? null,
     row: aud ?? UAD.unityDepth(S, beta, phi, N), rowIsAud: aud != null,
   };
   r.fanned = (N - 1) * beta >= 178;   // end speakers aim sideways or backwards: a width on a row in front means nothing
@@ -557,6 +560,8 @@ function solve() {
   for (const key of ['A', 'SW', 'SD']) { const el = $('in-' + key); if (el && !mode.inputs.includes(key)) el.classList.toggle('invalid', parseField(key) == null); }
   if (state.mode !== 'auto' && state.show.aud && aud == null) warnings.push('觀眾距離無效，已忽略，寬度改量在 Unity 線。\nAudience distance is invalid and ignored; widths are measured on the Unity line.');
   if (state.mode !== 'auto' && state.show.stage && (r.stage == null || r.stageDepth == null)) warnings.push('舞台尺寸無效，已忽略。\nStage size is invalid and ignored.');
+  // Half a centimetre per gap is only the rounding of the spacing field.
+  if (state.mode === 'auto' && state.tuned && r.w3 != null && r.w3 < v.W - 0.005 * N) r.widthNote = T(`建議寬度 ${fmtLen(r.w3)} 小於目標寬度 ${fmtLen(v.W)}，還差 ${fmtLen(v.W - r.w3)}`, `Rec. width ${fmtLen(r.w3)} is short of the ${fmtLen(v.W)} target by ${fmtLen(v.W - r.w3)}`);
   if (r.stage != null) r.edge = r.stage / 2 - Math.max(...UAD.speakers(N, S, beta).map(s => Math.abs(s.x)));
   if (r.aud != null) r.gaps = UAD.gaps(N, S, beta, phi, r.aud).filter(([a, b]) => isFinite(a) && isFinite(b) && b - a > 0.005);
   if (!isFinite(U) && N >= 2) warnings.push('張角大於等於覆蓋角，相鄰喇叭不會交會，中間永遠有缺口。\nSplay ≥ coverage: neighbours never meet, so there is always a gap between them.');
@@ -566,7 +571,14 @@ function solve() {
       const len = r.gaps.map(([a, b]) => b - a), total = len.reduce((a, b) => a + b, 0);
       r.audNote = ['bad', T(`第一排 ${fmtLen(r.aud)} 有 ${len.length} 個缺口，最大 ${fmtLen(Math.max(...len))}，合計 ${fmtLen(total)}`, `First row at ${fmtLen(r.aud)}: ${len.length} gap${len.length > 1 ? 's' : ''}, largest ${fmtLen(Math.max(...len))}, total ${fmtLen(total)}`)];
     }
+    else if (N >= 3 && r.aud > r.limitDepth * 1.01 && state.mode === 'auto' && !state.tuned) {
+      // Only above 120 deg: there Unity on the audience distance always puts the first row past Limit. Wider spacing avoids it but is less even.
+      const wide = r.aud * Math.tan(rad(phi / 2)), way = phi <= 150;
+      r.audNote = ['', T(`覆蓋角 ${phi}° 很寬，照 Unity 排，第一排一定會有三支重疊，屬正常情況。` + (way ? `想避開可把間距拉到 ${fmtLen(wide)}，但喇叭之間的音量落差會變大。` : ''),
+        `At ${phi}° coverage, spacing for Unity always leaves three speakers overlapping on the first row; this is expected.` + (way ? ` To avoid it, widen the spacing to ${fmtLen(wide)}, at the cost of bigger level dips between speakers.` : ''))];
+    }
     else if (N >= 3 && r.aud > r.limitDepth * 1.01) r.audNote = ['bad', T(`觀眾 ${fmtLen(r.aud)} 超過 Limit 深度 ${fmtLen(r.limitDepth)}，三支以上重疊`, `Audience at ${fmtLen(r.aud)} is beyond the Limit depth of ${fmtLen(r.limitDepth)}: three or more speakers overlap`)];
+    else if (N < 3 || !isFinite(r.limitDepth)) r.audNote = ['good', T(`觀眾 ${fmtLen(r.aud)} 在 Unity 深度之後，第一排沒有缺口`, `Audience at ${fmtLen(r.aud)} is past the Unity depth, with no gaps on the first row`)];
     else r.audNote = ['good', T(`觀眾 ${fmtLen(r.aud)} 在 Unity 與 Limit 深度之間，第一排沒有缺口`, `Audience at ${fmtLen(r.aud)} is between the Unity and Limit depths, with no gaps on the first row`)];
   }
   return r;
@@ -585,11 +597,11 @@ function buildModes() {
   $('about').innerHTML = `<summary>${T('免責聲明・計算定義', 'Disclaimer ・ Definitions')}</summary>` + T(
     `<p>本軟體僅供聲學理論估算參考，數值基於理想物理模型。嚴禁將本軟體數據用於任何吊掛、結構負重或安全性計算。開發者不對計算結果及任何使用衍生問題負責。</p>
      <p><b>Unity / Limit</b> 採 Bob McCarthy 的定義：Unity = 間距 × FAR ÷ 2，Limit = 間距 × FAR（FAR = 1 ÷ sin(覆蓋角 ÷ 2)），也就是沿覆蓋邊緣從喇叭量到交會點的距離。有張角時以同樣的幾何延伸。<br>
-     <b>深度</b> 是交會點到喇叭連線的垂直深度，等同 Daniel Lundberg 計算機的 D-Unity / D-Max。<br>
+     <b>深度</b> 是交會點到喇叭連線的垂直深度，從最前面那支喇叭量起。張角 0° 時等同 Daniel Lundberg 計算機的 D-Unity / D-Max，有張角時可能不同。<br>
      <b>寬度</b> 在觀眾第一排那條直線上量（沒開「觀眾」時改在 Unity 線上）。-3 dB 寬度是最外側喇叭單獨比它正對位置小 3 dB 的地方，含往外側多出來的距離衰減；指向性以平滑鐘形估算，是本工具自己的假設。</p>`,
     `<p>Theoretical estimates only, based on an ideal physical model. Using these figures for rigging, structural loading or any safety calculation is PROHIBITED. The developer is not responsible for the results or any consequence of their use.</p>
      <p><b>Unity / Limit</b> follow Bob McCarthy: Unity = spacing × FAR ÷ 2, Limit = spacing × FAR (FAR = 1 ÷ sin(coverage ÷ 2)), i.e. the distance from the speaker along its coverage edge to the crossing point. Splayed arrays extend the same geometry.<br>
-     <b>Depth</b> is the straight-out depth of that point from the speaker line, the same as D-Unity / D-Max in Daniel Lundberg's calculator.<br>
+     <b>Depth</b> is the straight-out depth of that point from the front-most speaker. At 0° splay it equals D-Unity / D-Max in Daniel Lundberg's calculator; with splay it can differ.<br>
      <b>Widths</b> are measured on the straight first row (on the Unity line when Audience is off). The -3 dB width ends where the outer speaker alone is 3 dB below the spot it faces, with the extra distance out to the side included; the pattern is taken as a smooth bell shape, which is this tool's own assumption.</p>`);
 }
 function inputRow(key, cls = '') {
@@ -623,7 +635,7 @@ function buildInputs() {
   const extra = [];
   if (state.mode !== 'auto' && state.show.aud) extra.push('A');
   if (state.show.stage) extra.push('SW', 'SD');
-  if (extra.length) html += `<div class="sep"></div>` + extra.map(inputRow).join('') +
+  if (extra.length) html += `<div class="sep"></div>` + extra.map(key => inputRow(key)).join('') +
     `<div class="note">${extra.includes('A')
       ? T('觀眾距離決定寬度量在哪一排；舞台尺寸只是參考，不影響計算。', 'Audience distance sets the row the widths are measured on; the stage size is for reference only.')
       : T('舞台尺寸只是參考，不影響計算。', 'The stage size is for reference only.')}</div>`;
@@ -685,11 +697,14 @@ function showResults(r) {
       <dt>${T('最大寬度 (-6 dB)', 'Max Width (-6 dB)')}<small>${T('兩側覆蓋邊緣之間', 'Between the outer coverage edges')}</small></dt><dd class="minor">${dist(r.w6)}</dd>
       ${r.edge != null ? `<dt>${T('台邊距離', 'Stage Edge')}<small>${r.edge < 0 ? T('最外側喇叭超出台邊', 'Outer speaker is past the stage edge') : T('最外側喇叭到台邊', 'Outer speaker to the stage edge')}</small></dt><dd class="minor" ${r.edge < 0 ? 'style="color:var(--result)"' : ''}>${fmtLen(r.edge)}</dd>` : ''}
     </dl>
+    ${r.widthNote ? `<div class="chip bad">${r.widthNote}</div>` : ''}
     ${r.audNote ? `<div class="chip ${r.audNote[0]}">${r.audNote[1]}</div>` : ''}`;
 }
 
 /* ---------- drawing ---------- */
+const PAD_TOP = 96, sidePad = w => w < 500 ? 16 : 40;   // a phone has no room to give away at the sides
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+let drawCount = 0;
 function draw(r, dim) {
   const svg = $('svg'), w = dim ? dim.w : svg.clientWidth, h = dim ? dim.h : svg.clientHeight;
   const c = Object.fromEntries(['bg-canvas', 'text', 'text-sec', 'text-dim', 'accent', 'result', 'unity', 'limit', 'aud', 'grid', 'axis', 'cov', 'spk', 'spk-line', 'warn-bg'].map(k => [k, css('--' + k)]));
@@ -721,6 +736,7 @@ function draw(r, dim) {
     return;
   }
 
+  const arrow = `arr${++drawCount}`;   // unique: the report shows a second drawing on the same page
   const { N, S, beta, phi, U, L } = r, spk = UAD.speakers(N, S, beta);
   const dir = a => [Math.sin(rad(a)), Math.cos(rad(a))];
   const reach = isFinite(L) ? L : (isFinite(U) ? 1.5 * U : 3 * S);
@@ -737,7 +753,7 @@ function draw(r, dim) {
   // Plan view: the deck runs upstage from the lip. Only part of a deep stage is fitted, so the coverage stays large.
   const deck = r.stage == null ? null : (r.stageDepth ?? r.stage / 2);
   if (deck != null) { grow(-r.stage / 2, 0); grow(r.stage / 2, 0); grow(0, y0 - Math.min(deck, 0.3 * (y1 - y0))); }
-  const padTop = 96, pad = w < 500 ? 16 : 40;   // a phone has no room to give away at the sides
+  const padTop = PAD_TOP, pad = sidePad(w);
   const base = Math.max(0.0001, Math.min((w - 2 * pad) / Math.max(x1 - x0, 1e-6), (h - pad - padTop) / Math.max(y1 - y0, 1e-6)));
   const scale = base * state.view.zoom, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
   const ox = w / 2 + state.view.panX, oy = (h + padTop - pad) / 2 + state.view.panY;
@@ -848,10 +864,10 @@ function draw(r, dim) {
     const ax = X(a.x) - afx * back, ay = Y(a.y) - afy * back, bx = X(b.x) - bfx * back, by = Y(b.y) - bfy * back;
     const label = `${fmt(S)} ${state.unit}`, half = label.length * 3.4 + 6, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
     const mx2 = (ax + bx) / 2, my2 = (ay + by) / 2;
-    line(ax, ay, mx2 - ux * half, my2 - uy * half, c['text-sec'], 'marker-start="url(#arr)"');
-    line(mx2 + ux * half, my2 + uy * half, bx, by, c['text-sec'], 'marker-end="url(#arr)"');
+    line(ax, ay, mx2 - ux * half, my2 - uy * half, c['text-sec'], `marker-start="url(#${arrow})"`);
+    line(mx2 + ux * half, my2 + uy * half, bx, by, c['text-sec'], `marker-end="url(#${arrow})"`);
     note(4, mx2, my2 + 4, label, c.text, 11, 'text-anchor="middle" font-weight="600"');
-    o.unshift(`<defs><marker id="arr" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7" fill="none" stroke="${c['text-sec']}"/></marker></defs>`);
+    o.unshift(`<defs><marker id="${arrow}" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7" fill="none" stroke="${c['text-sec']}"/></marker></defs>`);
   }
 
   if (state.measure.length) {
@@ -941,7 +957,7 @@ function buildHelp() {
       <tr><td>建議寬度 (-3 dB)</td><td>在第一排上，最外側喇叭只比它正對的位置小 3 dB 以內的寬度。最外側沒有鄰居可以補，所以抓保守一點。目標寬度就是跟這個數字比。</td></tr>
       <tr><td>最大寬度 (-6 dB)</td><td>兩側覆蓋邊緣碰到第一排的位置之間的寬度，是覆蓋的極限。</td></tr>
       <tr><td>台邊距離</td><td>最外側喇叭到舞台邊緣的距離。負值代表喇叭超出舞台，會變紅字。</td></tr>
-      <tr><td>綠色／紅色提示</td><td>告訴你第一排是在 Unity 之內、剛好在範圍內，還是超過 Limit。第一排有缺口時會列出幾個、多長。</td></tr></table>
+      <tr><td>綠色／橘色提示</td><td>告訴你第一排是在 Unity 之內、剛好在範圍內，還是超過 Limit。第一排有缺口時會列出幾個、多長。微調後建議寬度小於目標寬度，也會用橘色提醒。</td></tr></table>
     <p>寬度量在哪一排，會寫在數字下面的小字。有開「觀眾」就量在你填的觀眾距離；沒開就量在 Unity 線上（Auto 模式一律量在觀眾距離）。</p>
     <h2>看圖與操作</h2>
     <ul><li>圖是俯視：舞台在上、觀眾在下，喇叭排在台唇前面。</li>
@@ -959,7 +975,7 @@ function buildHelp() {
       <li>只算水平面上的幾何，不含垂直覆蓋、反射、延遲與等化。</li>
       <li>-3 dB 寬度假設指向性是平滑的鐘形，這是本工具自己的估算方式。</li>
       <li>結果是設計的起點，最後仍以現場量測為準。</li></ul>
-    <p class="fine">Unity／Limit 依 Bob McCarthy〈Uncoupled Array Design: Beginnings and Endings〉；深度對應 Daniel Lundberg 計算機的 D-Unity／D-Max。本軟體僅供聲學理論估算，嚴禁用於任何吊掛、結構負重或安全性計算。</p>`;
+    <p class="fine">Unity／Limit 依 Bob McCarthy〈Uncoupled Array Design: Beginnings and Endings〉；深度在張角 0° 時等同 Daniel Lundberg 計算機的 D-Unity／D-Max。本軟體僅供聲學理論估算，嚴禁用於任何吊掛、結構負重或安全性計算。</p>`;
   const en = `
     <h2>What this tool does</h2>
     <p>For front fills and other speakers that stand apart in a row: how many you need and how far apart, so the audience hears neither holes nor too much overlap. It uses Bob McCarthy's uncoupled array method and draws the answer as a plan view.</p>
@@ -986,7 +1002,7 @@ function buildHelp() {
       <tr><td>Rec. Width (-3 dB)</td><td>The width on the first row within which the outer speaker is no more than 3 dB below the spot it faces. The outer speakers have no neighbour to fill in, so this is the cautious figure. The target width is checked against it.</td></tr>
       <tr><td>Max Width (-6 dB)</td><td>The width between the points where the outer coverage edges reach the first row: the limit of coverage.</td></tr>
       <tr><td>Stage Edge</td><td>Distance from the outer speaker to the edge of the stage. Negative, shown in red, means the speaker is past the stage.</td></tr>
-      <tr><td>Green / red note</td><td>Says whether the first row is inside Unity, in range, or beyond Limit, and lists any gaps on it with their lengths.</td></tr></table>
+      <tr><td>Green / orange note</td><td>Says whether the first row is inside Unity, in range, or beyond Limit, and lists any gaps on it with their lengths. An orange note also appears when fine-tuning leaves the recommended width short of the target.</td></tr></table>
     <p>The small text under each width says which row it is measured on: your audience distance when Audience is on, otherwise the Unity line (Auto always uses the audience distance).</p>
     <h2>The drawing</h2>
     <ul><li>It is a plan view: stage at the top, audience below, speakers just in front of the stage lip.</li>
@@ -1004,7 +1020,7 @@ function buildHelp() {
       <li>Horizontal geometry only: no vertical coverage, reflections, delay or EQ.</li>
       <li>The -3 dB width assumes a smooth bell-shaped pattern, which is this tool's own estimate.</li>
       <li>Treat the result as a starting point and confirm by measurement on site.</li></ul>
-    <p class="fine">Unity / Limit after Bob McCarthy, "Uncoupled Array Design: Beginnings and Endings"; depth matches D-Unity / D-Max in Daniel Lundberg's calculator. Theoretical acoustic estimates only: PROHIBITED for rigging, structural loading or any safety calculation.</p>`;
+    <p class="fine">Unity / Limit after Bob McCarthy, "Uncoupled Array Design: Beginnings and Endings"; at 0° splay, depth equals D-Unity / D-Max in Daniel Lundberg's calculator. Theoretical acoustic estimates only: PROHIBITED for rigging, structural loading or any safety calculation.</p>`;
   $('help').innerHTML = `<div class="page"><div class="bar"><h1>${T('UAD 使用說明', 'UAD Guide')}</h1><button id="help-close">${T('關閉', 'Close')}</button></div>${T(zh, en)}</div>`;
 }
 $('apphead').addEventListener('click', e => {
@@ -1063,7 +1079,7 @@ function openSpeakerMenu() {
   m.style.setProperty('--room', (innerHeight - top - 12) + 'px');
 }
 document.addEventListener('pointerdown', e => { if (!e.target.closest('#dd')) closeSpeakerMenu(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSpeakerMenu(); if (state.menu) { state.menu = ''; buildToolbar(); } if (state.help) { state.help = false; buildHelp(); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSpeakerMenu(); closeReport(); if (state.menu) { state.menu = ''; buildToolbar(); } if (state.help) { state.help = false; buildHelp(); } } });
 document.addEventListener('pointerdown', e => { if (state.menu && !e.target.closest('#toolbar')) { state.menu = ''; buildToolbar(); } });
 addEventListener('resize', closeSpeakerMenu);
 $('panel').addEventListener('scroll', closeSpeakerMenu);
@@ -1097,6 +1113,7 @@ $('toolbar').addEventListener('change', e => {
   if (k === 'aud' || k === 'stage') buildInputs();
   update();
 });
+let converted = {};   // per length field: its text before and after the last unit switch
 $('toolbar').addEventListener('click', e => {
   const btn = e.target.closest('button'), id = btn ? btn.id : '';
   if (!id) return;
@@ -1107,7 +1124,15 @@ $('toolbar').addEventListener('click', e => {
   else if (id === 'btn-theme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; rebuild(); }
   else if (id === 'btn-unit') {
     const k = state.unit === 'm' ? FT : 1 / FT;
-    for (const key in FIELDS) if (FIELDS[key].len) { const f = FIELDS[key], v = Number(state.txt[key]), to = state.unit === 'm' ? FT : 1; if (isFinite(v) && NUM_RE.test(String(state.txt[key]).trim())) state.txt[key] = parseField(key) == null ? tidy(v * k) : tidyIn(v * k, f.min * to, f.max * to); }
+    const to = state.unit === 'm' ? FT : 1, next = {};
+    for (const key in FIELDS) {
+      const f = FIELDS[key], was = state.txt[key], c = converted[key];
+      if (!f.len || !NUM_RE.test(String(was).trim())) continue;
+      // Untouched since the last switch: give back what was there, so going back and forth never drifts.
+      state.txt[key] = c && c.now === was ? c.was : parseField(key) == null ? tidy(was * k) : tidyIn(was * k, f.min * to, f.max * to);
+      next[key] = { was, now: state.txt[key] };
+    }
+    converted = next;
     state.measure = state.measure.map(([x, y]) => [x * k, y * k]);
     state.unit = state.unit === 'm' ? 'ft' : 'm';
     rebuild();
@@ -1164,7 +1189,7 @@ function report() {
     row('Limit', r.N >= 3 ? (isFinite(r.L) ? fmtLen(r.L) + dep(r.limitDepth) : '∞') : '—'),
     row(T('建議寬度 (-3 dB)', 'Rec. Width (-3 dB)'), r.w3 == null ? '—' : isFinite(r.w3) ? fmtLen(r.w3) : '∞'), row(T('最大寬度 (-6 dB)', 'Max Width (-6 dB)'), r.w6 == null ? '—' : isFinite(r.w6) ? fmtLen(r.w6) : '∞')];
   if (r.edge != null) out.push(row(T('台邊距離', 'Stage Edge'), fmtLen(r.edge)));
-  const notes = [...r.warnings.map(w => '⚠️ ' + two(w)), ...(r.audNote ? [r.audNote[1]] : [])];
+  const notes = [...r.warnings.map(w => '⚠️ ' + two(w)), ...(r.widthNote ? [r.widthNote] : []), ...(r.audNote ? [r.audNote[1]] : [])];
   const where = `${r.rowIsAud ? T('觀眾第一排', 'the first row') : T('Unity 線', 'the Unity line')}${T('（', ' (')}${fmtLen(r.row)}${T('）', ')')}`;
   $('report').innerHTML = `<div class="bar"><button id="rep-close">${T('關閉', 'Close')}</button><button class="go" id="rep-print">${T('列印／存成 PDF', 'Print / Save as PDF')}</button></div>
     <div class="page"><h1>Uncoupled Array Designer ・ ${L(mode.title)}</h1>
@@ -1172,14 +1197,19 @@ function report() {
     <div class="cols"><div><h4>${T('輸入', 'Input')}</h4><table>${given.join('')}</table></div><div><h4>${T('結果', 'Result')}</h4><table>${out.join('')}</table></div></div>
     ${notes.map(t => `<div class="rnote">${t}</div>`).join('')}
     <div class="fine">${T(
-      `Unity / Limit 採 Bob McCarthy 的定義（沿覆蓋邊緣量到交會點的距離），深度為垂直深度（Daniel Lundberg 的 D-Unity / D-Max）。寬度在${where}上量，-3 dB 寬度含距離衰減、指向性以平滑鐘形估算。本報表僅供聲學估算參考，不得用於吊掛、結構或安全計算。`,
-      `Unity / Limit follow Bob McCarthy (distance along the coverage edge to the crossing point); depth is the straight-out depth (Daniel Lundberg's D-Unity / D-Max). Widths are measured on ${where}; the -3 dB width includes distance loss and assumes a smooth bell-shaped pattern. Acoustic estimate only: not for rigging, structural or safety calculations.`)}</div></div>`;
+      `Unity / Limit 採 Bob McCarthy 的定義（沿覆蓋邊緣量到交會點的距離），深度為從最前面那支喇叭量起的垂直深度（張角 0° 時等同 Daniel Lundberg 的 D-Unity / D-Max）。寬度在${where}上量，-3 dB 寬度含距離衰減、指向性以平滑鐘形估算。本報表僅供聲學估算參考，不得用於吊掛、結構或安全計算。`,
+      `Unity / Limit follow Bob McCarthy (distance along the coverage edge to the crossing point); depth is straight out from the front-most speaker (at 0° splay, Daniel Lundberg's D-Unity / D-Max). Widths are measured on ${where}; the -3 dB width includes distance loss and assumes a smooth bell-shaped pattern. Acoustic estimate only: not for rigging, structural or safety calculations.`)}</div></div>`;
   document.body.classList.add('printing');
 }
 $('report').addEventListener('click', e => {
   if (e.target.id === 'rep-print') window.print();
-  else if (e.target.id === 'rep-close') { document.body.classList.remove('printing'); $('report').innerHTML = ''; }
+  else if (e.target.id === 'rep-close') closeReport();
 });
+function closeReport() { document.body.classList.remove('printing'); $('report').innerHTML = ''; }
+// Printing straight from the browser prints the report too.
+let autoReport = false;
+addEventListener('beforeprint', () => { if (!state.help && !document.body.classList.contains('printing')) { report(); autoReport = true; } });
+addEventListener('afterprint', () => { if (autoReport) { closeReport(); autoReport = false; } });
 
 /* ---------- canvas gestures ---------- */
 const pointers = new Map();
@@ -1188,7 +1218,7 @@ const local = e => { const b = $('svg').getBoundingClientRect(); return [e.clien
 function zoomAt(sx, sy, factor) {
   const z = Math.min(60, Math.max(0.08, state.view.zoom * factor)), k = z / state.view.zoom;
   if (k === 1) return;
-  const svg = $('svg'), px = svg.clientWidth / 2 + state.view.panX, py = (svg.clientHeight + 56) / 2 + state.view.panY;
+  const svg = $('svg'), px = svg.clientWidth / 2 + state.view.panX, py = (svg.clientHeight + PAD_TOP - sidePad(svg.clientWidth)) / 2 + state.view.panY;
   state.view.panX += (sx - px) * (1 - k); state.view.panY += (sy - py) * (1 - k); state.view.zoom = z;
 }
 let dragFrom = null;
@@ -1211,6 +1241,8 @@ $('svg').addEventListener('pointermove', e => {
   pointers.set(e.pointerId, cur);
   if (pointers.size === 2) {
     const [a, b] = [...pointers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    // Only one finger moved in this event, so the midpoint moved by half of it: the drawing follows, then zooms there.
+    state.view.panX += (cur[0] - prev[0]) / 2; state.view.panY += (cur[1] - prev[1]) / 2;
     if (pinch) zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, d / pinch);
     pinch = d;
   } else if (state.ruler && lastDraw) {
@@ -1230,6 +1262,13 @@ new ResizeObserver(redraw).observe($('view'));
 
 loadFromUrl();
 rebuild();
+// A link pasted into a tab that already shows UAD only changes the hash. Open it like a fresh visit, keeping theme and language unless it sets them.
+addEventListener('hashchange', () => {
+  clearTimeout(saveTimer);
+  Object.assign(state, structuredClone(DEFAULTS), { theme: state.theme, lang: state.lang });
+  converted = {};
+  closeReport(); loadFromUrl(); rebuild();
+});
 window.UADApp = { state, solve };
 })();
 </script>
